@@ -1,0 +1,15 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_furnace": {
+        "description": {
+            "identifier": "space:furnace_deepslate_aluminum_ore"
+        },
+        "tags": [
+            "furnace",
+            "blast_furnace"
+        ],
+        "input": "space:deepslate_aluminum_ore",
+        "output": "space:aluminum_ingot"
+    }
+}

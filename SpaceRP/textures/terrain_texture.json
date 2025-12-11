@@ -1,0 +1,134 @@
+{
+    "resource_pack_name": "space",
+    "texture_name": "atlas.terrain",
+    "padding": 8,
+    "num_mip_levels": 4,
+    "texture_data": {
+        "moon_regolith": {
+            "textures": "textures/blocks/stone/moon_regolith"
+        },
+        "moon_stone": {
+            "textures": "textures/blocks/stone/moon_stone"
+        },
+        "moon_cobblestone": {
+            "textures": "textures/blocks/stone/moon_cobblestone"
+        },
+        "moon_iron_ore": {
+            "textures": "textures/blocks/ores/iron_ore"
+        },
+        "sapphire_ore": {
+            "textures": "textures/blocks/ores/sapphire_ore"
+        },
+        "raw_sapphire_block": {
+            "textures": "textures/blocks/ores/raw_sapphire_block"
+        },
+        "sapphire_block": {
+            "textures": "textures/blocks/ores/sapphire_block"
+        },
+        "cut_sapphire": {
+            "textures": "textures/blocks/ores/cut_sapphire"
+        },
+        "aluminum_ore": {
+            "textures": "textures/blocks/ores/aluminum_ore"
+        },
+        "aluminum_block": {
+            "textures": "textures/blocks/ores/aluminum_block"
+        },
+        "raw_aluminum_block": {
+            "textures": "textures/blocks/ores/raw_aluminum_block"
+        },
+        "deepslate_aluminum_ore": {
+            "textures": "textures/blocks/ores/deepslate_aluminum_ore"
+        },
+        "polished_moon_stone": {
+            "textures": "textures/blocks/stone/polished_moon_stone"
+        },
+        "chiseled_moon_stone": {
+            "textures": "textures/blocks/stone/chiseled_moon_stone"
+        },
+        "moon_stone_bricks": {
+            "textures": "textures/blocks/stone/moon_stone_bricks"
+        },
+        "steel_block": {
+            "textures": "textures/blocks/ores/steel_block"
+        },
+        "duralumin_block": {
+            "textures": "textures/blocks/ores/duralumin_block"
+        },
+        "rocket": {
+            "textures": "textures/entity/rocket"
+        },
+        "crusher": {
+            "textures": "textures/blocks/crusher"
+        },
+        "crusher_netherrack": {
+            "textures": "textures/blocks/crusher_netherrack"
+        },
+        "custom_cauldron": {
+            "textures": "textures/blocks/tech/cauldron"
+        },
+        "crushed_netherrack": {
+            "textures": "textures/blocks/crushed_netherrack"
+        },
+        "empty": {
+            "textures": "textures/blocks/empty"
+        },
+        "netherrack_fuel": {
+            "textures": "textures/blocks/netherrack_fuel"
+        },
+        "rocket_charger_empty": {
+            "textures": "textures/blocks/tech/rocket_charger_empty"
+        },
+        "rocket_charger_side": {
+            "textures": "textures/blocks/tech/rocket_charger_side"
+        },
+        "rocket_charger": {
+            "textures": "textures/blocks/tech/rocket_charger"
+        },
+        "graphite_ore": {
+            "textures": "textures/blocks/ores/graphite_ore"
+        },
+        "void_barrier": {
+            "textures": "textures/blocks/void_barrier"
+        },
+        "copper_engine": {
+            "textures": "textures/blocks/engine"
+        },
+        "launchpad": {
+            "textures": "textures/blocks/tech/launchpad"
+        },
+        "launchpad_side": {
+            "textures": "textures/blocks/tech/launchpad_side"
+        },
+        "mars_stone": {
+            "textures": "textures/blocks/stone/mars_stone"
+        },
+        "mars_regolith": {
+            "textures": "textures/blocks/stone/mars_regolith"
+        },
+        "chiseled_mars_stone": {
+            "textures": "textures/blocks/stone/chiseled_mars_stone"
+        },
+        "mars_cobblestone": {
+            "textures": "textures/blocks/stone/mars_cobblestone"
+        },
+        "polished_mars_stone": {
+            "textures": "textures/blocks/stone/polished_mars_stone"
+        },
+        "mars_stone_bricks": {
+            "textures": "textures/blocks/stone/mars_stone_bricks"
+        },
+        "venus_stone": {
+            "textures": "textures/blocks/stone/venus_stone"
+        },
+        "mercury_regolith": {
+            "textures": "textures/blocks/stone/mercury_regolith"
+        },
+        "mars_iron_ore": {
+            "textures": "textures/blocks/ores/mars_iron_ore"
+        },
+        "mars_redstone_ore": {
+            "textures": "textures/blocks/ores/mars_redstone_ore"
+        }
+    }
+}

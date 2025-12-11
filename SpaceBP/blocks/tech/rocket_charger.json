@@ -1,0 +1,168 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.19.50",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:rocket_charger",
+            "menu_category": {
+                "category": "items"
+            },
+            "register_to_creative_menu": true,
+            "states": {
+                "space:fuel_level": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "space:fuel_type": [
+                    "empty",
+                    "netherrack"
+                ],
+                "space:connected": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "tag:metal": {},
+            "minecraft:map_color": "#dfdfdf",
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.3
+            },
+            "minecraft:geometry": "geometry.rocket_charger",
+            // "minecraft:part_visibility": {
+            //     "conditions": {
+            //         "level1": "q.block_state('space:fuel_level') == 1",
+            //         "level2": "q.block_state('space:fuel_level') == 2",
+            //         "level3": "q.block_state('space:fuel_level') == 3",
+            //         "level4": "q.block_state('space:fuel_level') == 4",
+            //         "level5": "q.block_state('space:fuel_level') == 5",
+            //         "level6": "q.block_state('space:fuel_level') == 6"
+            //     }
+            // },
+            "minecraft:placement_filter": {
+                "conditions": [
+                    {
+                        "block_filter": [
+                            "space:launchpad"
+                        ],
+                        "allowed_faces": [
+                            "north",
+                            "south",
+                            "west",
+                            "east"
+                        ]
+                    }
+                ]
+            }
+        },
+        "events": {
+            "space:charge_rocket": {
+                "decrement_stack": {},
+                "run_command": {
+                    "command": [
+                        "playsound bucket.fill_water @a ~ ~ ~",
+                        "event entity @e[r=3,type=space:rocket] space:charge"
+                    ]
+                }
+            },
+            "space:define_fuel": {
+                "sequence": [
+                    {
+                        "condition": "q.is_item_name_any('slot.weapon.mainhand', 'space:netherrack_fuel')",
+                        "decrement_stack": {},
+                        "run_command": {
+                            "command": [
+                                "event entity @e[r=3,type=space:rocket] space:define_fuel_netherrack",
+                                "playsound bucket.fill_water @a ~ ~ ~",
+                                "event entity @e[r=3,type=space:rocket] space:charge"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('space:fuel_type') == 'empty' && !q.block_state('space:connected')",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "rocket_charger",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        },
+                        "side": {
+                            "texture": "rocket_charger_empty",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "condition": "q.is_item_name_any('slot.weapon.mainhand', 'space:netherrack_fuel')",
+                        "event": "space:define_fuel"
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:fuel_type') == 'empty' && q.block_state('space:connected')",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "rocket_charger",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        },
+                        "side": {
+                            "texture": "rocket_charger_side",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "condition": "q.is_item_name_any('slot.weapon.mainhand', 'space:netherrack_fuel')",
+                        "event": "space:define_fuel"
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:fuel_type') == 'netherrack'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "rocket_charger",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        },
+                        "side": {
+                            "texture": "rocket_charger_side",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        },
+                        "fuel": {
+                            "texture": "netherrack_fuel",
+                            "render_method": "blend",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "condition": "q.is_item_name_any('slot.weapon.mainhand', 'space:netherrack_fuel') && q.block_state('space:fuel_level') < 6",
+                        "event": "space:charge_rocket"
+                    }
+                }
+            }
+        ]
+    }
+}

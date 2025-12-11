@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:fuel_tank_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "aba",
+            "aba",
+            "aaa"
+        ],
+        "key": {
+            "a": "space:duralumin_ingot",
+            "b": "space:duralumin_tube"
+        },
+        "result": "space:fuel_tank"
+    }
+}

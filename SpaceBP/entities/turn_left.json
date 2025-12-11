@@ -1,0 +1,71 @@
+{
+    "format_version": "1.19.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "space:turn_left",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "space:texture": {
+                    "range": [0, 1],
+                    "default": 0,
+                    "type": "int",
+                    "client_sync": true
+                }
+            }
+        },
+        "components": {
+            "minecraft:health": {
+                "value": 25
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "turn"
+                ]
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:interact": {
+                "interactions": [
+                    {
+                        "interact_text": "action.interact.turn",
+                        "on_interact": {
+                            "event": "space:turn_left",
+                            "target": "self"
+                        }
+                    }
+                ]
+            },
+            "minecraft:collision_box": {
+                "height": 0.5,
+                "width": 0.5
+            }
+        },
+        "events": {
+            "space:turn_left": {
+                "run_command": {
+                    "command": ["event entity @p space:turn_left_player"]
+                }
+            },
+            "space:on": {
+                "run_command": {
+                    "command": ["playanimation @s animation.turn.on"]
+                },
+                "set_property":{
+                    "space:texture":1
+                }
+            },
+            "space:off": {
+                "run_command": {
+                    "command": ["playanimation @s animation.turn.off"]
+                },
+                "set_property":{
+                    "space:texture":0
+                }
+            }
+        }
+    }
+}

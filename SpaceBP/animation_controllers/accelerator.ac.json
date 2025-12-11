@@ -1,0 +1,30 @@
+{
+    "format_version": "1.18.30",
+    "animation_controllers": {
+        "controller.animation.update_speedometer": {
+            "initial_state": "primary",
+            "states": {
+                "primary": {
+                    "on_entry": [
+                        "/event entity @s space:update_speedometer"
+                    ],
+                    "transitions": [
+                        {
+                            "secondary": "(1.0)"
+                        }
+                    ]
+                },
+                "secondary": {
+                    "on_entry": [
+                        "/event entity @s space:update_speedometer"
+                    ],
+                    "transitions": [
+                        {
+                            "primary": "(1.0)"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "format_version": "1.12.0",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "space:stonecutter_polished_moon_stone_wall"
+        },
+        "tags": [
+            "stonecutter"
+        ],
+        "priority": 0,
+        "ingredients": [
+            {
+                "item": "space:moon_cobblestone"
+            }
+        ],
+        "result": {
+            "item": "space:polished_moon_stone_wall",
+            "count": 1
+        }
+    }
+}

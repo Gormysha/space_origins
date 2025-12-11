@@ -1,0 +1,15 @@
+//All code is written by Gormysha.
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "type": "item",
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "space:crushed_netherrack"
+                }
+            ]
+        }
+    ]
+}

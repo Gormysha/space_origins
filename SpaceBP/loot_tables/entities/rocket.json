@@ -1,0 +1,41 @@
+//All code is written by Gormysha.
+{
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "item",
+					"name": "space:rocket_body"
+				}
+			]
+		},
+        {
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "item",
+					"name": "space:rocket_fairing"
+				}
+			]
+		},
+        {
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "item",
+					"name": "space:rocket_nozzle"
+				}
+			]
+		},
+        {
+			"rolls": 4,
+			"entries": [
+				{
+					"type": "item",
+					"name": "space:rocket_stage"
+				}
+			]
+		}
+	]
+}

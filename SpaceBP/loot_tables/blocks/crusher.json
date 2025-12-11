@@ -1,0 +1,14 @@
+//All code is written by Gormysha.
+{
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "item",
+					"name": "space:crusher_item"
+				}
+			]
+		}
+	]
+}

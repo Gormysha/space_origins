@@ -1,0 +1,24 @@
+{
+    "format_version": "1.19.0",
+    "render_controllers": {
+        "controller.render.turn": {
+            "textures": [
+                "array.skins[query.property('space:texture')]"
+            ],
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "material.default"
+                }
+            ],
+			"arrays": {
+				"textures": {
+					"array.skins": [
+						"texture.off",
+                        "texture.on"
+					]
+				}
+			}
+        }
+    }
+}

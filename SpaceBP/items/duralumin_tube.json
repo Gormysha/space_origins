@@ -1,0 +1,17 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:item": {
+        "description": {
+            "identifier": "space:duralumin_tube",
+            "category": "Items"
+        },
+        "components": {
+            "minecraft:icon": {
+                "texture": "duralumin_tube"
+            },
+            "minecraft:creative_category": {},
+            "minecraft:hand_equipped": true
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "format_version": "1.19.50",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "space:stonecutter_mars_stone_bricks_stairs_from_mars_cobblestone"
+        },
+        "tags": [
+            "stonecutter"
+        ],
+        "priority": 0,
+        "ingredients": [
+            {
+                "item": "space:mars_cobblestone"
+            }
+        ],
+        "result": {
+            "item": "space:mars_stone_bricks_stairs",
+            "count": 1
+        }
+    }
+}

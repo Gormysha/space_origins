@@ -1,0 +1,58 @@
+{
+	"format_version": "1.12.0",
+	"animations": {
+		"animation.solar_system.main": {
+			"loop": true,
+            "animation_length": 0.02,
+            "timeline": {
+                "0.0": [
+                    "v.c = 1.0115;",
+                    "v.x = q.property('space:x');",
+                    "v.y = q.property('space:y');",
+                    "v.r = q.property('space:r');",
+                    "v.moon_d = math.sqrt(math.pow(10000 - v.x, 2) + math.pow(30000 - v.y, 2));",
+                    "v.moon_scale = 2048*8/(v.moon_d/128+8);",
+                    "v.earth_d = math.sqrt(math.pow(0 - v.x, 2) + math.pow(0 - v.y, 2));",
+                    "v.earth_scale = 2048*8/(v.earth_d/128+8);",
+                    "v.mars_d = math.sqrt(math.pow(40000 - v.x, 2) + math.pow(25000 - v.y, 2));",
+                    "v.mars_scale = 2048*8/(v.mars_d/128+8);"
+                ]
+            },
+			"bones": {
+                "root": {
+                    "rotation": [ 0, "v.r", 0 ]
+                },
+                "moon_scale": {
+                    "scale": [ "v.moon_scale > 0 ? v.moon_scale : 0", "v.moon_scale > 0 ? v.moon_scale : 0", "v.moon_scale > 0 ? v.moon_scale : 0" ],
+                    "rotation": [ 0, "-1 * math.atan2(10000-v.x, 30000-v.y)", 0 ]
+                },
+                "moon_rotation": {
+                    "rotation": [ 0, "math.atan2(10000-v.x, 30000-v.y)", 0 ]
+                },
+                "moon_position": {
+                    "position": [ "512 + v.moon_scale / 2 + v.moon_d / 128", "256 - v.moon_scale / 2", 0 ]
+                },
+                "earth_scale": {
+                    "scale": [ "v.earth_scale > 0 ? v.earth_scale : 0", "v.earth_scale > 0 ? v.earth_scale : 0", "v.earth_scale > 0 ? v.earth_scale : 0" ],
+                    "rotation": [ 0, "-1 * math.atan2(0-v.x, 0-v.y)", 0 ]
+                },
+                "earth_rotation": {
+                    "rotation": [ 0, "math.atan2(0-v.x, 0-v.y)", 0 ]
+                },
+                "earth_position": {
+                    "position": [ "512 + v.earth_scale / 2 + v.earth_d / 128", "256 - v.earth_scale / 2", 0 ]
+                },
+                "mars_scale": {
+                    "scale": [ "v.mars_scale > 0 ? v.mars_scale : 0", "v.mars_scale > 0 ? v.mars_scale : 0", "v.mars_scale > 0 ? v.mars_scale : 0" ],
+                    "rotation": [ 0, "-1 * math.atan2(40000-v.x, 25000-v.y)", 0 ]
+                },
+                "mars_rotation": {
+                    "rotation": [ 0, "math.atan2(40000-v.x, 25000-v.y)", 0 ]
+                },
+                "mars_position": {
+                    "position": [ "512 + v.mars_scale / 2 + v.mars_d / 128", "256 - v.mars_scale / 2", 0 ]
+                }
+			}
+		}
+	}
+}

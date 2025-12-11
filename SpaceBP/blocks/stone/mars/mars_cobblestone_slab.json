@@ -1,0 +1,153 @@
+{
+    "format_version": "1.19.50",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:mars_cobblestone_slab",
+            "menu_category": {
+                "category": "construction",
+                "group": "itemGroup.name.slab"
+            },
+            "register_to_creative_menu": true,
+            "states": {
+                "space:slab_type": [
+                    "lower",
+                    "upper",
+                    "double"
+                ]
+            }
+        },
+        "components": {
+            "tag:stone": {},
+            "minecraft:map_color": "#634037",
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "mars_cobblestone",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:on_player_placing": {
+                "event": "space:update_type",
+                "target": "other"
+            }
+        },
+        "events": {
+            "space:update_type": {
+                "set_block_state": {
+                    "space:slab_type": "q.target_x_rotation < 0 ? 'upper' : 'lower'"
+                }
+            },
+            "space:stack_slabs": {
+                "decrement_stack": {},
+                "set_block_state": {
+                    "space:slab_type": "'double'"
+                },
+                "run_command": {
+                    "command": "playsound dig.stone @a",
+                    "target": "self"
+                }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('space:slab_type') == 'lower'",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:geometry": {
+                        "identifier": "geometry.slab",
+                        "bone_visibility": {
+                            "lower": true,
+                            "upper": false
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "event": "space:stack_slabs",
+                        "target": "self",
+                        "condition": "(q.block_face == 1.0 || q.block_face == 0.0) && q.is_item_name_any('slot.weapon.mainhand', 'space:mars_cobblestone_slab')"
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('space:slab_type') == 'upper'",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:geometry": {
+                        "identifier": "geometry.slab",
+                        "bone_visibility": {
+                            "lower": false,
+                            "upper": true
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "event": "space:stack_slabs",
+                        "target": "self",
+                        "condition": "(q.block_face == 1.0 || q.block_face == 0.0) && q.is_item_name_any('slot.weapon.mainhand', 'space:mars_cobblestone_slab')"
+                    }
+                }
+            },
+            {
+                "condition": "query.block_state('space:slab_type') == 'double'",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.slab",
+                        "bone_visibility": {
+                            "lower": true,
+                            "upper": true
+                        }
+                    },
+                    "minecraft:loot": "loot_tables/slabs/mars_cobblestone_slab.json"
+                }
+            }
+        ]
+    }
+}

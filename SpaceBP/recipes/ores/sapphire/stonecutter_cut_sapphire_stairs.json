@@ -1,0 +1,21 @@
+{
+    "format_version": "1.12.0",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "space:stonecutter_cut_sapphire_stairs"
+        },
+        "tags": [
+            "stonecutter"
+        ],
+        "priority": 0,
+        "ingredients": [
+            {
+                "item": "space:cut_sapphire"
+            }
+        ],
+        "result": {
+            "item": "space:cut_sapphire_stairs",
+            "count": 1
+        }
+    }
+}

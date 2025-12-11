@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:rocket_fairing_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            " b ",
+            " a ",
+            "aaa"
+        ],
+        "key": {
+            "a": "space:steel_ingot",
+            "b": "minecraft:redstone_torch"
+        },
+        "result": "space:rocket_fairing"
+    }
+}

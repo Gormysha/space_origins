@@ -1,0 +1,27 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.skybox": {
+			"arrays": {
+				"textures": {
+					"array.planets": [
+						"texture.empty",
+						"texture.moon",
+						"texture.mars",
+						"texture.venus",
+						"texture.mercury"
+					]
+				}
+			},
+			"textures": [
+				"array.planets[q.property('space:planet')]"
+			],
+			"geometry": "geometry.skybox",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			]
+		}
+	}
+}

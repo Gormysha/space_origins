@@ -1,0 +1,1 @@
+execute as @e[type=space:skybox] at @p run tp @s ~ ~ ~

@@ -1,0 +1,349 @@
+{
+  "namespace": "custom_smithing_table_pocket",
+
+  // Backgrounds //
+
+  "ingot_image@custom_smithing_table.smithing_image": {
+    "anchor_to": "center",
+    "anchor_from": "center",
+    "size": [ 16, 16 ],
+    "texture": "textures/ui/ingot_image"
+  },
+
+  "background_image": {
+    "type": "image",
+    "size": [ "100%", "100%" ],
+    "texture": "textures/ui/background_panel"
+  },
+
+  // Arrow //
+
+  "arrow_icon": {
+    "type": "image",
+    "texture": "textures/ui/arrow_icon",
+    "size": [ 24, 16 ]
+  },
+
+  "smithing_icon": {
+    "type": "image",
+    "texture": "textures/ui/smithing_icon",
+    "size": [ 30, 30 ],
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left"
+  },
+
+  // Labels //
+
+  "upgrade_label": {
+    "type": "label",
+    "color": "$pocket_title_text_color",
+    "layer": 1,
+    "text": "container.smithing_table.upgrade",
+    "anchor_from": "center",
+    "anchor_to": "center"
+  },
+
+  // Text Edit //
+
+  "smithing_icon_panel": {
+    "type": "panel",
+    "controls": [
+      { "smithing_icon@custom_smithing_table_pocket.smithing_icon": {} }
+    ]
+  },
+
+  "smithing_table_title_and_text_panel": {
+    "type": "panel",
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "controls": [
+      {
+        "smithing_icon_panel@custom_smithing_table_pocket.smithing_icon_panel": {
+          "layer": 1,
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [ -5, -10 ]
+        }
+      },
+      {
+        "upgrade_label@custom_smithing_table_pocket.upgrade_label": {
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "layer": 1,
+          "offset": [ 40, -20 ]
+        }
+      }
+    ]
+  },
+
+  // Slots //
+
+  "slots_panel": {
+    "type": "grid",
+    "size": [
+      "83.5%",
+      "90%"
+    ],
+    "grid_dimensions": [
+      5,
+      1
+    ],
+    "collection_name": "crafting_input_items",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "input_slot@common.pocket_ui_large_container_item": {
+          "grid_position": [
+            0,
+            0
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "$item_collection_name": "crafting_input_items",
+          "$button_ref": "crafting.inventory_container_slot_button"
+        }
+      },
+      {
+        "plus_sign@smithing_table_pocket.upgrade_label": {
+          "text": "+",
+          "grid_position": [
+            1,
+            0
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 1
+        }
+      },
+      {
+        "material_slot@common.pocket_ui_large_container_item": {
+          "grid_position": [
+            2,
+            0
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "$item_collection_name": "crafting_input_items",
+          "$cell_overlay_ref": "custom_smithing_table_pocket.ingot_image",
+          "$button_ref": "crafting.inventory_container_slot_button"
+        }
+      },
+      {
+        "arrow": {
+          "type": "image",
+          "texture": "textures/ui/arrow_inactive",
+          "size": [ 22, 15 ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "grid_position": [
+            3,
+            0
+          ],
+          "controls": [
+            {
+              "cross_out": {
+                "type": "image",
+                "layer": 1,
+                "texture": "textures/ui/crossout",
+                "bindings": [
+                  {
+                    "binding_name": "#cross_out_icon",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "result_slot@common.pocket_ui_large_container_item": {
+          "grid_position": [
+            4,
+            0
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "$item_collection_name": "crafting_output_items",
+          "$button_ref": "crafting.output_no_coalesce_container_slot_button"
+        }
+      }
+    ]
+  },
+
+  // smithing_table Panel //
+
+  "smithing_table_contents_panel": {
+    "type": "stack_panel",
+    "size": [ "100%", "100%" ],
+    "controls": [
+      {
+        "smithing_table_title_and_text_panel@custom_smithing_table_pocket.smithing_table_title_and_text_panel": {
+          "size": [ "100%", "50%" ]
+        }
+      },
+      {
+        "crafting_label_0@crafting.crafting_label": {
+          "offset": [
+            -1,
+            6
+          ],
+          "ignored": true
+        }
+      },
+      {
+        "inventory_label@crafting.inventory_label": {
+          "offset": [
+            -21,
+            72
+          ],
+          "ignored": true
+        }
+      },
+      {
+        "slots_panel@custom_smithing_table_pocket.slots_panel": {
+          "size": [ "50%", "50%" ]
+        }
+      }
+    ]
+  },
+
+  // Inventory Grids //
+
+  "inventory_grid": {
+    "type": "grid",
+    "grid_rescaling_type": "horizontal",
+    "anchor_to": "top_left",
+    "anchor_from": "top_left",
+    "size": [ "100%", "default" ],
+    "maximum_grid_items": 36,
+    "collection_name": "combined_hotbar_and_inventory_items",
+    "grid_item_template": "common.pocket_ui_container_item",
+    "$item_collection_name": "combined_hotbar_and_inventory_items"
+  },
+
+  "inventory_content": {
+    "type": "panel",
+    "size": [ "80%", "95%" ],
+    "anchor_to": "center",
+    "anchor_from": "center",
+    "controls": [
+      {
+        "scrolling_panel@common.scrolling_panel": {
+          "layer": 1,
+          "$scrolling_pane_size": [ "100%", "100%-2px" ],
+          "$scrolling_content": "custom_smithing_table_pocket.inventory_grid",
+          "$scroll_box_mouse_image_control": "common-classic.button_state_default",
+          "$scroll_size": [ "8px", "100%" ]
+        }
+      }
+    ]
+  },
+
+  // Half Screens //
+
+  "half_screen": {
+    "type": "input_panel",
+    "size": [ "50%", "100%-31px" ],
+    "offset": [ 0, 27 ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "inventory_half_screen@custom_smithing_table_pocket.half_screen": {
+    "size": [ "32%", "100%-35px" ],
+    "offset": [ 9, 31 ],
+
+    "controls": [
+      { "inventory_content@custom_smithing_table_pocket.inventory_content": {} }
+    ]
+  },
+  "smithing_table_half_screen@custom_smithing_table_pocket.half_screen": {
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "size": [ "68%", "default" ],
+    "offset": [ 10, 0 ],
+    "controls": [
+      {
+        "smithing_table_contents_panel@custom_smithing_table_pocket.smithing_table_contents_panel": {
+          "layer": 2
+        }
+      }
+    ]
+  },
+
+  // Header //
+
+  "header": {
+    "type": "panel",
+    "size": [ "100%", 28 ],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "controls": [
+      {
+        "header_background": {
+          "type": "image",
+          "texture": "textures/ui/header_bar"
+        }
+      },
+      { "legacy_pocket_close_button@common.legacy_pocket_close_button": {} },
+      {
+        "panel": {
+          "type": "panel",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "controls": [
+            {
+              "title_label@custom_smithing_table_pocket.upgrade_label": {
+                "text": "tile.smithing_table.name",
+                "layer": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // smithing_table Screen //
+
+  "smithing_table_panel": {
+    "type": "panel",
+    "controls": [
+      { "header@custom_smithing_table_pocket.header": { "layer": 2 } },
+      { "bg@custom_smithing_table_pocket.background_image": {} },
+      { "root_panel@common.root_panel": {} },
+      {
+        "inventory@custom_smithing_table_pocket.inventory_half_screen": {
+          "layer": 1,
+          "$container_size": 36,
+          "$pane_collection": "combined_hotbar_and_inventory_items"
+        }
+      },
+      { "smithing_table_half_screen@custom_smithing_table_pocket.smithing_table_half_screen": {} },
+
+      { "container_gamepad_helpers@common.container_gamepad_helpers": { "layer": 2 } },
+      { "inventory_selected_icon_button@common.inventory_selected_icon_button": {} },
+      { "hold_icon@common.inventory_take_progress_icon_button": {} },
+      { "flying_item_renderer@common.flying_item_renderer": {} },
+      { "selected_item_details_factory@common.selected_item_details_factory": {} },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {
+          "$offset": [ 0, "85%" ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#crafting_label_text",
+        "binding_name_override": "#workbench_type",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#workbench_type = 'custom_smithing_table')",
+        "target_property_name": "#visible"
+      }
+    ]
+  }
+}

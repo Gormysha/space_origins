@@ -1,0 +1,35 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "space:skybox",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"moon": "textures/environment/moon_skybox",
+				"mars": "textures/environment/mars_skybox",
+				"venus": "textures/environment/venus_skybox",
+				"mercury": "textures/environment/mercury_skybox",
+				"empty": "textures/blocks/empty"
+			},
+			"geometry": {
+				"skybox": "geometry.skybox"
+			},
+			"scripts": {
+				"pre_animation": [
+                    "variable.skybox = query.distance_from_camera < 10;"
+				]
+			},
+			"render_controllers": [
+                {
+                    "controller.render.skybox": "variable.skybox"
+                },
+				{
+                    "controller.render.hide": "!variable.skybox"
+                }
+			],
+			"enable_attachables": true
+		}
+	}
+}

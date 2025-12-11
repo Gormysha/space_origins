@@ -1,0 +1,11 @@
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:void_barrier"
+        },
+        "components": {
+            "minecraft:destroy_time": 999999
+        }
+    }
+}

@@ -1,0 +1,137 @@
+##Blocks
+tile.space:moon_iron_ore.name=Iron ore
+tile.space:sapphire_ore.name=Sapphire ore
+tile.space:raw_sapphire_block.name=Raw sapphire block
+tile.space:sapphire_block.name=Sapphire block
+tile.space:cut_sapphire.name=Cut sapphire
+tile.space:cut_sapphire_slab.name=Cut sapphire slab
+tile.space:cut_sapphire_stairs.name=Cut sapphire stairs
+tile.space:aluminum_ore.name=Aluminum ore
+tile.space:deepslate_aluminum_ore.name=Deepslate aluminum ore
+tile.space:aluminum_block.name=Block of Aluminum
+tile.space:raw_aluminum_block.name=Block of Raw aluminum
+tile.space:steel_block.name=Block of Steel
+tile.space:duralumin_block.name=Block of Duralumin
+tile.custom_smithing_table.name=Smithing table
+tile.space:rocket_body.name=Rocket body
+tile.space:rocket_nozzle.name=Rocket nozzle
+tile.space:rocket_fairing.name=Fairing
+tile.space:rocket_stage.name=Rocket stage
+tile.space:crusher.name=Crusher
+tile.space:cauldron_netherrack.name=Cauldron
+tile.space:cauldron_campfire_placeholder.name=How did we get here?
+tile.space:rocket_charger.name=Fuel loader
+tile.space:graphite_ore.name=Grapphire ore
+tile.space:copper_engine.name=Copper engine
+tile.space:launchpad.name=Launchpad
+
+tile.space:moon_regolith.name=Moon regolith
+tile.space:moon_stone.name=Moon stone
+tile.space:moon_cobblestone.name=Moon cobblestone
+tile.space:moon_stone_bricks.name=Moon stone bricks
+tile.space:polished_moon_stone.name=Polished moon stone
+tile.space:chiseled_moon_stone.name=Chiseled moon stone
+tile.space:polished_moon_stone_wall.name=Polished moon stone wall
+tile.space:polished_moon_stone_slab.name=Polished moon stone slab
+tile.space:polished_moon_stone_stairs.name=Polished moon stone stairs
+tile.space:moon_stone_bricks_wall.name=Moon stone bricks wall
+tile.space:moon_stone_bricks_slab.name=Moon stone bricks slab
+tile.space:moon_stone_bricks_stairs.name=Moon stone bricks stairs
+tile.space:moon_cobblestone_stairs.name=Moon cobblestone stairs
+tile.space:moon_cobblestone_slab.name=Moon cobblestone slab
+tile.space:moon_cobblestone_wall.name=Moon cobblestone wall
+
+tile.space:mars_regolith.name=Mars Regolith
+tile.space:mars_stone.name=Mars Stone
+tile.space:mars_cobblestone.name=Mars Cobblestone
+tile.space:mars_stone_bricks.name=Mars Stone Bricks
+tile.space:polished_mars_stone.name=Polished Mars Stone
+tile.space:chiseled_mars_stone.name=Chiseled Mars Stone
+tile.space:polished_mars_stone_wall.name=Polished Mars Stone Wall
+tile.space:polished_mars_stone_slab.name=Polished Mars Stone Slab
+tile.space:polished_mars_stone_stairs.name=Polished Mars Stone Stairs
+tile.space:mars_stone_bricks_wall.name=Mars Stone Bricks Wall
+tile.space:mars_stone_bricks_slab.name=Mars Stone Bricks Slab
+tile.space:mars_stone_bricks_stairs.name=Mars Stone Bricks Stairs
+tile.space:mars_cobblestone_stairs.name=Mars Cobblestone Stairs
+tile.space:mars_cobblestone_slab.name=Mars Cobblestone Slab
+tile.space:mars_cobblestone_wall.name=Mars Cobblestone Wall
+
+tile.space:venus_stone.name=Venus Stone
+
+##Items
+item.space:raw_sapphire=Raw sapphire
+item.space:sapphire_ingot=Sapphire ingot
+item.space:sapphire_sword=Sapphire sword
+item.space:sapphire_axe=Sapphire axe
+item.space:sapphire_pickaxe=Sapphire pickaxe
+item.space:sapphire_shovel=Sapphire shovel
+item.space:sapphire_hoe=Sapphire hoe
+item.space:sapphire_chestplate=Sapphire chestplate
+item.space:sapphire_leggings=Sapphire leggings
+item.space:sapphire_helmet=Sapphire helmet
+item.space:sapphire_boots=Sapphire boots
+item.space:raw_aluminum=Raw aluminum
+item.space:aluminum_ingot=Aluminum ingot
+item.space:graphite=Graphite
+item.space:steel_ingot=Steel ingot
+item.space:duralumin_ingot=Duralumin ingot
+item.space:duralumin_tube=Duralumin tube
+item.space:fueL_tank=Fuel tank
+item.space:crushed_netherrack=Crushed netherrack
+item.space:crusher_item=Crusher
+item.space:netherrack_fuel=Netherrack fuel
+
+##Interactions
+action.hint.exit.space:rocket=Use shift for exit
+action.hint.exit.space:lander=Use jump to land
+action.interact.rocket.sit=Rocket
+action.interact.lander.sit=Lander
+action.interact.accelerator.turn=On/off
+action.interact.turn=Turn
+
+##Entities
+entity.space:rocket.name=Rocket
+entity.space:lander.name=Lander
+entity.space:accelerator.name=Accelerator
+entity.space:turn_right.name=Turn
+entity.space:turn_left.name=Turn
+
+##Тексты
+rocket_launch_cancelled.langcode=§cLaunch cancelled!
+rocket_launch.langcode.1=§c§lTraveling into space!
+rocket_launch.langcode.2=Hold JUMP key for 10 seconds. After that, the rocket will be launched and it §cwill be irreversible
+moon_fuel_needed.langcode.1=§c§lNot enough fuel
+moon_fuel_needed.langcode.2=To fly to the moon, you need to fill up the fuel tank with §l§4netherrack fuel.
+
+##UI
+language.code=en
+loading_screen.title=Loading Space Origins
+loading_screen.welcome=Welcome! Before you start, Space Origins needs to generate planets in your world. it may take a few minutes. On the next page you will be able to enable cave generation on planets. This parameter will increase the generation time and is not optimized for mobile devices. Don't leave the world while loading!
+loading_screen.go=Go
+loading_screen.caves=Enable caves
+loading_screen.start=Start
+loading.planet_name=§eLoading planet: 
+loading.landscape=§eCreating landscape
+loading.ores=§eCreating ores
+loading.caves=§eCalculating caves
+loading.barriers=§eCreating barriers
+loading.completed=§ePlanet loading completed
+planet.moon.name=Moon
+planet_selection.name=Planet selection
+planet_selection.earth.name=§9Earth
+planet_selection.earth.description=On this planet your journey begins.
+planet_selection.earth.satellites=Natural satellites: Moon
+planet_selection.earth.square=Square: 60.000.000^2 blocks
+planet_selection.earth.lifeforms=Number of Lifeforms: Very high
+planet_selection.earth.minerals=Number of Minerals: High
+planet_selection.moon.name=§bMoon
+planet_selection.moon.description=The closest celestial body to earth.
+planet_selection.moon.satellites=Earth satellite
+planet_selection.moon.square=Square: 256^2 blocks 
+planet_selection.moon.lifeforms=Number of Lifeform: Very low 
+planet_selection.moon.minerals=Number of Minerals: Mid
+planet_selection.next=Next
+planet_selection.prev=Prev
+planet_selection.launch=§cLaunch
+planet_selection.spacestation=§6Spacestation

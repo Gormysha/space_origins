@@ -1,0 +1,18 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "space:duralumin_ingot_recipe"
+        },
+        "tags": ["custom_smithing_table"],
+        "ingredients": [
+            "space:aluminum_ingot",
+            "minecraft:copper_ingot"
+        ],
+        "result": {
+            "item": "space:duralumin_ingot",
+            "count": 1
+        }
+    }
+}

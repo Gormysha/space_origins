@@ -1,0 +1,16 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:item": {
+        "description": {
+            "identifier": "space:steel_ingot",
+            "category": "Items"
+        },
+        "components": {
+            "minecraft:icon": {
+                "texture": "steel_ingot"
+            },
+            "minecraft:creative_category": {}
+        }
+    }
+}

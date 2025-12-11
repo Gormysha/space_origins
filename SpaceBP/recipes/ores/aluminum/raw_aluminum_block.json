@@ -1,0 +1,19 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:raw_aluminum_block_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "aaa",
+            "aaa",
+            "aaa"
+        ],
+        "key": {
+            "a": "space:raw_aluminum"
+        },
+        "result": "space:raw_aluminum_block"
+    }
+}

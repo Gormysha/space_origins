@@ -1,0 +1,22 @@
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:chiseled_moon_stone_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "a",
+            "a"
+        ],
+        "key": {
+            "a": "space:moon_cobblestone_slab"
+        },
+        "result": {
+            "item": "space:chiseled_moon_stone",
+            "count": 1
+        }
+    }
+}

@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.0",
+    "minecraft:ore_feature": {
+        "description": {
+            "identifier": "space:sapphire_ore_feature"
+        },
+        "count": 7,
+        "replace_rules": [
+            {
+                "places_block": "space:sapphire_ore",
+                "may_replace": [
+                    {
+                        "name": "space:moon_stone"
+                    }
+                ]
+            }
+        ]
+    }
+}

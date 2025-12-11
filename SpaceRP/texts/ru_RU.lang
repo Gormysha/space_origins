@@ -1,0 +1,137 @@
+##Блоки
+tile.space:moon_iron_ore.name=Железная руда
+tile.space:sapphire_ore.name=Сапфировая руда
+tile.space:raw_sapphire_block.name=Блок рудного сапфира
+tile.space:sapphire_block.name=Сапфирный блок
+tile.space:cut_sapphire.name=Резной сапфир
+tile.space:cut_sapphire_slab.name=Плита из резного сапфира
+tile.space:cut_sapphire_stairs.name=Ступеньки из резного сапфира
+tile.space:aluminum_ore.name=Алюминиевая руда
+tile.space:deepslate_aluminum_ore.name=Алюминиевоносный глубинный сланец
+tile.space:aluminum_block.name=Блок алюминия
+tile.space:raw_aluminum_block.name=Блок рудного алюминия
+tile.space:steel_block.name=Стальной блок
+tile.space:duralumin_block.name=Блок дюралюминия
+tile.custom_smithing_table.name=Кузнечный стол
+tile.space:rocket_body.name=Основной отсек
+tile.space:rocket_nozzle.name=Сопло
+tile.space:rocket_fairing.name=Головной обтекатель
+tile.space:rocket_stage.name=Ступень ракеты
+tile.space:crusher.name=Дробилка
+tile.space:cauldron_netherrack.name=Котёл
+tile.space:cauldron_campfire_placeholder.name=Что происходит, ёлки-палки?
+tile.space:rocket_charger.name=Загрузчик топлива
+tile.space:graphite_ore.name=Графитовая руда
+tile.space:copper_engine.name=Медный двигатель
+tile.space:launchpad.name=Пусковая площадка
+
+tile.space:moon_regolith.name=Лунный реголит
+tile.space:moon_stone.name=Лунный камень
+tile.space:moon_cobblestone.name=Лунный булыжник
+tile.space:moon_stone_bricks.name=Кирпичи из лунного камня
+tile.space:polished_moon_stone.name=Полированный лунный камень
+tile.space:chiseled_moon_stone.name=Резной лунный камень
+tile.space:polished_moon_stone_wall.name=Полированная стена из лунного камня
+tile.space:polished_moon_stone_slab.name=Полированная плита из лунного камня
+tile.space:polished_moon_stone_stairs.name=Полированные ступеньки из лунного камня
+tile.space:moon_stone_bricks_wall.name=Стена из кирпичей из лунного камня
+tile.space:moon_stone_bricks_slab.name=Плита из кирпичей из лунного камня
+tile.space:moon_stone_bricks_stairs.name=Ступеньки из кирпичей из лунного камня
+tile.space:moon_cobblestone_stairs.name=Ступеньки из лунного булыжника
+tile.space:moon_cobblestone_slab.name=Плита из лунного булыжника
+tile.space:moon_cobblestone_wall.name=Стена из лунного булыжника
+
+tile.space:mars_regolith.name=Марсианский реголит
+tile.space:mars_stone.name=Марсианский камень
+tile.space:mars_cobblestone.name=Марсианский булыжник
+tile.space:mars_stone_bricks.name=Кирпичи из марсианского камня
+tile.space:polished_mars_stone.name=Полированный марсианский камень
+tile.space:chiseled_mars_stone.name=Резной марсианский камень
+tile.space:polished_mars_stone_wall.name=Полированная стена из марсианского камня
+tile.space:polished_mars_stone_slab.name=Полированная плита из марсианского камня
+tile.space:polished_mars_stone_stairs.name=Полированные ступеньки из марсианского камня
+tile.space:mars_stone_bricks_wall.name=Стена из кирпичей из марсианского камня
+tile.space:mars_stone_bricks_slab.name=Плита из кирпичей из марсианского камня
+tile.space:mars_stone_bricks_stairs.name=Ступеньки из кирпичей из марсианского камня
+tile.space:mars_cobblestone_stairs.name=Ступеньки из марсианского булыжника
+tile.space:mars_cobblestone_slab.name=Плита из марсианского булыжника
+tile.space:mars_cobblestone_wall.name=Стена из марсианского булыжника
+
+tile.space:venus_stone.name=Венерианский камень
+
+##Предметы
+item.space:raw_sapphire=Рудной сапфир
+item.space:sapphire_ingot=Сапфировый слиток
+item.space:sapphire_sword=Сапфировый меч
+item.space:sapphire_axe=Сапфировый топор
+item.space:sapphire_pickaxe=Сапфировая кирка
+item.space:sapphire_shovel=Сапфировая лопата
+item.space:sapphire_hoe=Сапфировая мотыга
+item.space:sapphire_chestplate=Сапфировая кираса
+item.space:sapphire_leggings=Сапфировые поножи
+item.space:sapphire_helmet=Сапфировый шлем
+item.space:sapphire_boots=Сапфировые ботинки
+item.space:raw_aluminum=Рудной алюминий
+item.space:aluminum_ingot=Алюминиевый слиток
+item.space:graphite=Графит
+item.space:steel_ingot=Стальной слиток
+item.space:duralumin_ingot=Слиток дюралюминия
+item.space:duralumin_tube=Дюралюминиевая трубка
+item.space:fueL_tank=Топливный бак
+item.space:crushed_netherrack=Измельчённый незеррак
+item.space:crusher_item=Дробилка
+item.space:netherrack_fuel=Незерраковое топливо
+
+##Взаимодействия
+action.hint.exit.space:rocket=Используйте "красться" для выхода
+action.hint.exit.space:lander=Используйте прыжок для приземления
+action.interact.rocket.sit=Ракета
+action.interact.lander.sit=Посадочный модуль
+action.interact.accelerator.turn=Переключить
+action.interact.turn=Поворот
+
+##Сущности
+entity.space:rocket.name=Ракета
+entity.space:lander.name=Посадочный модуль
+entity.space:accelerator.name=Ускоритель
+entity.space:turn_right.name=Поворот
+entity.space:turn_left.name=Поворот
+
+##Тексты
+rocket_launch_cancelled.langcode=§cЗапуск отменен!
+rocket_launch.langcode.1=§c§lПутешествие в космос!
+rocket_launch.langcode.2=Удерживайте клавишу ПРЫЖОК в течении 10 секунд. После этого ракета будет запущена и пути назад §cне будет.
+moon_fuel_needed.langcode.1=§c§lНедостаточно топлива
+moon_fuel_needed.langcode.2=Для полёта на луну вам нужно заправить топливный бак §l§4незерраковым топливом.
+
+##UI
+language.code=ru
+loading_screen.title=Загрузка Space Origins
+loading_screen.welcome=Добро пожаловать! Прежде чем начать, Space Origins должен сгенерировать планеты в вашем мире. Это может занять несколько минут. Не выходите из мира во время загрузки!
+loading_screen.go=Вперёд
+loading_screen.caves=Генерация пещер
+loading_screen.start=Начать генерацию
+loading.planet_name=§eГенерация планеты: 
+loading.landscape=§eГенерация ландшафта
+loading.ores=§eГенерация руд
+loading.caves=§eГенерация пещер
+loading.barriers=§eГенерация барьеров
+loading.completed=§eЗагрузка планеты завершена
+planet.moon.name=Луна
+planet_selection.name=Выбор планеты
+planet_selection.earth.name=§9Земля
+planet_selection.earth.description=Планета, на которой вы начинаете путешествие в мире Minecraft.
+planet_selection.earth.satellites=Спутники: Луна
+planet_selection.earth.square=Площадь: 60.000.000^2 блоков
+planet_selection.earth.lifeforms=Количество жизненных форм: Очень высокое
+planet_selection.earth.minerals=Количество полезных ископаемых: Высокое
+planet_selection.moon.name=§bЛуна
+planet_selection.moon.description=Самое близкое небесное тело к земле.
+planet_selection.moon.satellites=Является спутником земли
+planet_selection.moon.square=Площадь: 256^2 блоков
+planet_selection.moon.lifeforms=Количество жизненных форм: Очень низкое 
+planet_selection.moon.minerals=Количество полезных ископаемых: Среднее
+planet_selection.next=Вперед
+planet_selection.prev=Назад
+planet_selection.launch=§cЗапуск
+planet_selection.spacestation=§6Космо-станция

@@ -1,0 +1,21 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:polished_moon_stone_recipe"
+        },
+        "tags": [ "crafting_table", "construction_bench" ],
+        "pattern": [
+            "aa",
+            "aa"
+        ],
+        "key": {
+            "a": "space:moon_cobblestone"
+        },
+        "result": {
+            "item": "space:polished_moon_stone",
+            "count": 4
+        }
+    }
+}

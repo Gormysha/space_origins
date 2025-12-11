@@ -1,0 +1,15 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_furnace": {
+        "description": {
+            "identifier": "space:furnace_aluminum"
+        },
+        "tags": [
+            "furnace",
+            "blast_furnace"
+        ],
+        "input": "space:raw_aluminum",
+        "output": "space:aluminum_ingot"
+    }
+}

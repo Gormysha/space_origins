@@ -1,0 +1,15 @@
+{
+    "format_version": "1.19.0",
+    "animation_controllers": {
+        "controller.animation.solar_system": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "main"
+                    ]
+                }
+            }
+        }
+    }
+}

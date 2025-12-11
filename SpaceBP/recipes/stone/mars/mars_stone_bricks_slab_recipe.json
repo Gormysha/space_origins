@@ -1,0 +1,21 @@
+{
+    "format_version": "1.19.50",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:mars_stone_bricks_slab_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "aaa"
+        ],
+        "key": {
+            "a": "space:mars_stone_bricks"
+        },
+        "result": {
+            "item": "space:mars_stone_bricks_slab",
+            "count": 6
+        }
+    }
+}

@@ -1,0 +1,71 @@
+{
+    "resource_pack_name": "space",
+    "texture_data": {
+        "raw_sapphire": {
+            "textures": "textures/items/ores/raw_sapphire"
+        },
+        "sapphire_ingot": {
+            "textures": "textures/items/ores/sapphire_ingot"
+        },
+        "sapphire_sword": {
+            "textures": "textures/items/equipment/sapphire_sword"
+        },
+        "sapphire_axe": {
+            "textures": "textures/items/equipment/sapphire_axe"
+        },
+        "sapphire_pickaxe": {
+            "textures": "textures/items/equipment/sapphire_pickaxe"
+        },
+        "sapphire_shovel": {
+            "textures": "textures/items/equipment/sapphire_shovel"
+        },
+        "sapphire_hoe": {
+            "textures": "textures/items/equipment/sapphire_hoe"
+        },
+        "sapphire_chestplate": {
+            "textures": "textures/items/equipment/sapphire_chestplate"
+        },
+        "sapphire_helmet": {
+            "textures": "textures/items/equipment/sapphire_helmet"
+        },
+        "sapphire_leggings": {
+            "textures": "textures/items/equipment/sapphire_leggings"
+        },
+        "sapphire_boots": {
+            "textures": "textures/items/equipment/sapphire_boots"
+        },
+        "aluminum_ingot": {
+            "textures": "textures/items/ores/aluminum_ingot"
+        },
+        "raw_aluminum": {
+            "textures": "textures/items/ores/raw_aluminum"
+        },
+        "graphite": {
+            "textures": "textures/items/ores/graphite"
+        },
+        "steel_ingot": {
+            "textures": "textures/items/ores/steel_ingot"
+        },
+        "duralumin_ingot": {
+            "textures": "textures/items/ores/duralumin_ingot"
+        },
+        "duralumin_tube": {
+            "textures": "textures/items/duralumin_tube"
+        },
+        "fuel_tank": {
+            "textures": "textures/items/fuel_tank"
+        },
+        "crusher_item": {
+            "textures": "textures/items/crusher"
+        },
+        "crushed_netherrack": {
+            "textures": "textures/items/crushed_netherrack"
+        },
+        "netherrack_fuel": {
+            "textures": "textures/items/netherrack_fuel"
+        },
+        "record_moonstrosity": {
+            "textures": "textures/items/record_moonstrosity"
+        }
+    }
+}

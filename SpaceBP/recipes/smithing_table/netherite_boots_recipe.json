@@ -1,0 +1,19 @@
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "minecraft:netherite_boots_recipe"
+        },
+        "tags": [
+            "custom_smithing_table"
+        ],
+        "ingredients": [
+            "minecraft:diamond_boots",
+            "minecraft:netherite_ingot"
+        ],
+        "result": {
+            "item": "minecraft:netherite_boots",
+            "count": 1
+        }
+    }
+}

@@ -1,0 +1,120 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:crusher",
+            "states": {
+                "space:state": [ "empty", "netherrack" ],
+                "space:is_in_process": [ false, true ]
+            }
+        },
+        "components": {
+            "tag:metal": {},
+            "minecraft:map_color": "#cfd7df",
+            "minecraft:destroy_time": 1,
+            "minecraft:on_interact": {
+                "event": "space:crusher_item"
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:loot": "loot_tables/blocks/crusher.json"
+        },
+        "events": {
+            "space:crusher_item": {
+                "sequence": [
+                    {
+                        "condition": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:netherrack')",
+                        "set_block_state": {
+                            "space:state": "'netherrack'"
+                        },
+                        "decrement_stack": {}
+                    }
+                ]
+            },
+            "space:on_crush": {
+                "sequence": [
+                    {
+                        "condition": "q.block_state('space:state') == 'netherrack'",
+                        "run_command": {
+                            "command": [ 
+                                "particle space:netherrack_crush ~ ~ ~",
+                                "playsound dig.stone @a"
+                            ]
+                        },
+                        "spawn_loot": {
+                            "table": "loot_tables/technical/netherrack_crush.json"
+                        },
+                        "set_block_state": {
+                            "space:state": "'empty'",
+                            "space:is_in_process": "0.0"
+                        }
+                    }
+                ]
+            },
+            "space:netherrack_crush": {
+                "run_command": {
+                    "command": [ 
+                        "particle space:netherrack_crush ~ ~-0.3 ~",
+                        "playsound dig.stone @a"
+                    ]
+                },
+                "set_block_state": {
+                    "space:is_in_process": "1.0"
+                }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "!q.block_state('space:is_in_process')",
+                "components": {
+                    "minecraft:geometry": "geometry.crusher"
+                }
+            },
+            {
+                "condition": "q.block_state('space:is_in_process')",
+                "components": {
+                    "minecraft:geometry": "geometry.crusher_in_process",
+                    "minecraft:ticking": {
+                        "looping": false,
+                        "range": [ 3, 6 ],
+                        "on_tick": {
+                            "event": "space:on_crush"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:state') == 'empty'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "crusher",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "event": "space:crusher_item"
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:state') == 'netherrack'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "crusher_netherrack",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": true,
+                            "face_dimming": true
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "event": "space:netherrack_crush"
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,34 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:item": {
+        "description": {
+            "identifier": "space:crushed_netherrack",
+            "category": "Items"
+        },
+        "components": {
+            "minecraft:icon": {
+                "texture": "crushed_netherrack"
+            },
+            "minecraft:creative_category": {},
+            "minecraft:on_use_on": {
+                "on_use_on": {
+                    "event": "space:cauldron_netherrack"
+                }
+            }
+        },
+        "events": {
+            "space:cauldron_netherrack": {
+                "sequence": [
+                    {
+                        "run_command": {
+                            "command": [
+                                "fill ~ ~ ~ ~ ~ ~ space:cauldron_netherrack 0 replace cauldron"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

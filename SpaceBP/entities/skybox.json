@@ -1,0 +1,51 @@
+{
+    "format_version": "1.19.40",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "space:skybox",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "properties": {
+                "space:planet": {
+                    "range": [0, 4],
+                    "default": 0,
+                    "type": "int",
+                    "client_sync": true
+                }
+            },
+            "aliases": {
+                "space:moon_skybox": {
+                    "space:planet": 1
+                },
+                "space:mars_skybox": {
+                    "space:planet": 2
+                },
+                "space:venus_skybox": {
+                    "space:planet": 3
+                },
+                "space:mercury_skybox": {
+                    "space:planet": 4
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [ "skybox" ]
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:collision_box": {
+                "height": 0,
+                "width": 0
+            },
+            "minecraft:breathable": {
+                "breathes_air": true,
+                "breathes_water": true,
+                "breathes_lava": true,
+                "breathes_solids": true
+            }
+        }
+    }
+}

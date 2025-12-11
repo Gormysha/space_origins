@@ -1,0 +1,23 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.accelerator.off": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 9999,
+			"bones": {
+				"lever": {
+					"rotation": ["(90/(q.anim_time*3+1)-50)>-50?(90/(q.anim_time*3+1)-50):-50", 0, 0]
+				}
+			}
+		},
+		"animation.accelerator.on": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 9999,
+			"bones": {
+				"lever": {
+					"rotation": ["((90/(q.anim_time*3+1)-40)*-1)<40?((90/(q.anim_time*3+1)-40)*-1):40", 0, 0]
+				}
+			}
+		}
+	}
+}

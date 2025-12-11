@@ -1,0 +1,22 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:rocket_charger_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "ada",
+            "cbc",
+            "aaa"
+        ],
+        "key": {
+            "a": "space:aluminum_ingot",
+            "b": "space:fuel_tank",
+            "c": "minecraft:glass",
+            "d": "space:duralumin_tube"
+        },
+        "result": "space:rocket_charger"
+    }
+}

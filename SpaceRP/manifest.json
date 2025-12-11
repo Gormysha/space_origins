@@ -1,0 +1,32 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Space RP",
+		"description": "Space description",
+		"uuid": "518c339f-b74f-4c2c-8966-04eb23b6bf4a",
+		"version": [
+			1,
+			0,
+			0
+		],
+		"min_engine_version": [
+			1,
+			16,
+			0
+		]
+	},
+	"modules": [{
+		"type": "resources",
+		"description": "_",
+		"uuid": "117d66b7-289c-4a49-99e5-328cf92d24c1",
+		"version": [
+			1,
+			0,
+			0
+		]
+	}],
+	"metadata": {
+		"authors": [ "Gormysha" ],
+		"url": "https://www.youtube.com/c/Gormysha"
+	}
+}

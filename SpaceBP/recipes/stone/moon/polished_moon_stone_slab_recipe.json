@@ -1,0 +1,21 @@
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:polished_moon_stone_slab_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "aaa"
+        ],
+        "key": {
+            "a": "space:polished_moon_stone"
+        },
+        "result": {
+            "item": "space:polished_moon_stone_slab",
+            "count": 6
+        }
+    }
+}

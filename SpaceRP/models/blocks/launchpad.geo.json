@@ -1,0 +1,59 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.launchpad",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 1.5,
+				"visible_bounds_offset": [0, 0.25, 0]
+			},
+			"bones": [
+				{
+					"name": "launchpad",
+					"pivot": [0, 0, 0]
+				},
+				// {
+				// 	"name": "center",
+				// 	"parent": "launchpad",
+				// 	"pivot": [0, 0, 0],
+				// 	"cubes": [
+				// 		{
+				// 			"origin": [-8, 0, -8],
+				// 			"size": [16, 6, 16],
+				// 			"uv": {
+				// 				"north": {"uv": [0, 0], "uv_size": [16, 6], "material_instance": "face"},
+				// 				"east": {"uv": [0, 0], "uv_size": [16, 6], "material_instance": "face"},
+				// 				"south": {"uv": [0, 0], "uv_size": [16, 6], "material_instance": "face"},
+				// 				"west": {"uv": [0, 0], "uv_size": [16, 6], "material_instance": "face"},
+				// 				"up": {"uv": [16, 16], "uv_size": [-16, -16], "material_instance": "face"},
+				// 				"down": {"uv": [16, 16], "uv_size": [-16, -16], "material_instance": "face"}
+				// 			}
+				// 		}
+				// 	]
+				// },
+				{
+					"name": "side",
+					"parent": "launchpad",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-8, 0, -8],
+							"size": [16, 4, 16],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [16, 4], "material_instance": "side"},
+								"east": {"uv": [0, 0], "uv_size": [16, 4], "material_instance": "side"},
+								"south": {"uv": [0, 0], "uv_size": [16, 4], "material_instance": "side"},
+								"west": {"uv": [0, 0], "uv_size": [16, 4], "material_instance": "side"},
+								"up": {"uv": [16, 16], "uv_size": [-16, -16], "material_instance": "face"},
+								"down": {"uv": [16, 16], "uv_size": [-16, -16], "material_instance": "face"}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,30 @@
+//All code is written by Gormysha.
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "space:solar_system",
+			"materials": {
+				"default": "skeleton"
+			},
+			"textures": {
+				"default": "textures/environment/solar_system"
+			},
+			"geometry": {
+				"default": "geometry.solar_system"
+			},
+			"render_controllers": [
+				"controller.render.skeleton"
+			],
+			"animations": {
+				"main": "animation.solar_system.main",
+				"main_controller": "controller.animation.solar_system"
+			},
+			"scripts": {
+				"animate": [
+					"main_controller"
+				]
+			}
+		}
+	}
+}

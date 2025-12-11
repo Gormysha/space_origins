@@ -1,0 +1,19 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:moon_iron_ore"
+        },
+        "components": {
+            "tag:stone": {},
+            "minecraft:map_color": "#dbd9c6",
+            "minecraft:destroy_time": 1,
+            "minecraft:creative_category": {
+				"category": "construction",
+				"group": "itemGroup.name.ore"
+			},
+            "minecraft:loot": "loot_tables/blocks/iron_ore.json"
+        }
+    }
+}

@@ -1,0 +1,678 @@
+/********************************************************
++*   (c) Mojang. All rights reserved                      *
++*   (c) Microsoft. All rights reserved.                  *
++*********************************************************/
+{
+    "namespace": "npc_interact",
+    //---------------------------------------------------------------------------
+    // Common
+    //---------------------------------------------------------------------------
+    //---------------------------------------------------------------------------
+    // Advanced Panel
+    //---------------------------------------------------------------------------
+    //---------------------------------------------------------------------------
+    // Student Panel
+    //---------------------------------------------------------------------------
+    "student_button_label": {
+        "type": "label",
+        "color": "$text_color",
+        "text": "#student_button_text",
+        "bindings": [
+            {
+                "binding_name": "#student_button_text",
+                "binding_type": "collection",
+                "binding_collection_name": "student_buttons_collection"
+            },
+            {
+                "binding_name": "$visible_binding",
+                "binding_type": "collection",
+                "binding_name_override": "#visible",
+                "binding_collection_name": "student_buttons_collection"
+            }
+        ]
+    },
+    "student_button_label_panel": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "url@npc_interact.student_button_label": {
+                    "variables": [
+                        {
+                            "requires": "$default_state",
+                            "$text_color": "$npc_url_text_color"
+                        }
+                    ],
+                    "$visible_binding": "#is_url_button"
+                }
+            },
+            {
+                "command@npc_interact.student_button_label": {
+                    "$visible_binding": "#is_command_button"
+                }
+            }
+        ]
+    },
+    // Wrap in panel so we can make the buttons a bit smaller for padding
+    "page_button@common.empty_panel": {
+        // Grid has 3 columns, so 1/3 size
+        "size": [
+            "50% - 4px",
+            30
+        ],
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "controls": [
+            {
+                "button@common_buttons.light_text_button": {
+                    "$button_type_panel": "npc_interact.student_button_label_panel",
+                    "$pressed_button_name": "button.student_button",
+                    "layer": 4,
+                    "size": [
+                        "100% - 2px",
+                        "100% - 2px"
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "collection_details",
+                            "binding_collection_name": "student_buttons_collection",
+                            "binding_collection_prefix": "student_buttons"
+                        }
+                    ]
+                }
+            }
+        ],
+        "bindings": [
+            {
+                "binding_name": "#student_button_visible",
+                "binding_type": "collection",
+                "binding_name_override": "#visible",
+                "binding_collection_name": "student_buttons_collection"
+            }
+        ]
+    },
+    // Wrap in panel so we can make the buttons a bit smaller for padding
+    "action_button@common.empty_panel": {
+        // Grid has 3 columns, so 1/3 size
+        "size": [
+            "100% - 4px",
+            30
+        ],
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "controls": [
+            {
+                "button@common_buttons.light_text_button": {
+                    "$button_type_panel": "npc_interact.student_button_label_panel",
+                    "$pressed_button_name": "button.student_button",
+                    "layer": 4,
+                    "size": [
+                        "100% - 2px",
+                        "100% - 2px"
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "collection_details",
+                            "binding_collection_name": "student_buttons_collection",
+                            "binding_collection_prefix": "student_buttons"
+                        }
+                    ]
+                }
+            }
+        ],
+        "bindings": [
+            {
+                "binding_name": "#student_button_visible",
+                "binding_type": "collection",
+                "binding_name_override": "#visible",
+                "binding_collection_name": "student_buttons_collection"
+            }
+        ]
+    },
+    "buttons_list_panel": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "controls": [
+            {
+                "buttons_list_stack_panel@npc_interact.student_buttons_stack_panel": {}
+            }
+        ]
+    },
+    "student_buttons_stack_panel": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+            "100%",
+            "100%c"
+        ],
+        "controls": [
+            {
+                "buttons": {
+                    "type": "stack_panel",
+                    "orientation": "vertical",
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    // A bit bigger than 100% so edges line up with other ui, as the buttons are -2px smaller for padding
+                    "size": [
+                        "100%",
+                        "100%cm"
+                    ],
+                    "controls": [
+                        {
+                            "actions": {
+                                "type": "grid",
+                                "size": [
+                                    "100%",
+                                    "default"
+                                ],
+                                "maximum_grid_items": 2,
+                                "grid_dimension_binding": "#student_button_grid_dimensions",
+                                "grid_item_template": "npc_interact.page_button",
+                                "collection_name": "student_buttons_collection",
+                                "bindings": [
+                                    {
+                                        "binding_name": "#student_button_grid_dimensions"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "content_stack_panel": {
+        "size": [
+            "95%",
+            "100%c"
+        ],
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "controls": [
+            {
+                "padding_top@common.empty_panel": {
+                    "size": [
+                        "100%",
+                        25
+                    ]
+                }
+            },
+            {
+                "pages": {
+                    "type": "stack_panel",
+                    "orientation": "horizontal",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    // A bit bigger than 100% so edges line up with other ui, as the buttons are -2px smaller for padding
+                    "size": [
+                        "50%",
+                        "100%cm"
+                    ],
+                    "controls": [
+                        {
+                            "actions": {
+                                "type": "grid",
+                                "size": [
+                                    "100%",
+                                    "default"
+                                ],
+                                "grid_item_template": "npc_interact.page_button",
+                                "grid_dimensions": [
+                                    2,
+                                    1
+                                ],
+                                "collection_name": "student_buttons_collection"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "title_panel": {
+                    "type": "panel",
+                    "size": [
+                        "50%",
+                        "100%c"
+                    ],
+                    "controls": [
+                        {
+                            "text_description": {
+                                "type": "label",
+                                "text_alignment": "center",
+                                "font_type": "MinecraftTen",
+                                "font_size": "large",
+                                "size": [
+                                    "100%",
+                                    "default"
+                                ],
+                                "anchor_from": "center",
+                                "anchor_to": "center",
+                                "offset": [
+                                    0,
+                                    0
+                                ],
+                                "text": "#title_text",
+                                "$planet_name": "#title_text",
+                                "bindings": [
+                                    {
+                                        "binding_name": "#title_text",
+                                        "binding_type": "global"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "text_panel": {
+                    "type": "panel",
+                    "size": [
+                        "50%",
+                        "100%c"
+                    ],
+                    "controls": [
+                        {
+                            "text_description": {
+                                "type": "label",
+                                "text_alignment": "left",
+                                "size": [
+                                    "100%",
+                                    "default"
+                                ],
+                                "anchor_from": "center",
+                                "anchor_to": "center",
+                                "offset": [
+                                    0,
+                                    0
+                                ],
+                                "text": "#dialog_message",
+                                "bindings": [
+                                    {
+                                        "binding_name": "#dialogtext"
+                                    },
+                                    {
+                                        "binding_type": "view",
+                                        "source_property_name": "#dialogtext",
+                                        "target_property_name": "#dialog_message"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "launch": {
+                    "type": "stack_panel",
+                    "orientation": "vertical",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    // A bit bigger than 100% so edges line up with other ui, as the buttons are -2px smaller for padding
+                    "size": [
+                        "50%",
+                        "100%cm"
+                    ],
+                    "collection_name": "student_buttons_collection",
+                    "controls": [
+                        {
+                            "spacestation@npc_interact.action_button": {
+                                "collection_index": 2,
+                                "bindings": [
+                                    {
+                                        "binding_name": "#title_text",
+                                        "binding_type": "global"
+                                    },
+                                    {
+                                        "binding_type": "view",
+                                        "source_property_name": "(not ((#title_text = '§bЛуна') or (#title_text = '§bMoon')))",
+                                        "target_property_name": "#enabled"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "launch@npc_interact.action_button": {
+                                "collection_index": 3
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "main_content_panel": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%c"
+        ],
+        "controls": [
+            {
+                "main_student_content_panel@npc_interact.content_stack_panel": {}
+            }
+        ]
+    },
+    // -----------------------------------------------
+    // Base window
+    // -----------------------------------------------
+    "close_button_base": {
+        "type": "button",
+        "size": [
+            21,
+            21
+        ],
+        "layer": 10,
+        "offset": [
+            -2,
+            2
+        ],
+        "locked_control": "",
+        "default_control": "default",
+        "hover_control": "hover",
+        "pressed_control": "pressed",
+        "focus_enabled": false,
+        "$close_button_panel_size": [
+            15,
+            15
+        ],
+        "$close_button_to_button_id": "button.menu_exit",
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_select",
+                "to_button_id": "$close_button_to_button_id",
+                "mapping_type": "pressed"
+            },
+            {
+                "from_button_id": "button.menu_ok",
+                "to_button_id": "$close_button_to_button_id",
+                "mapping_type": "focused"
+            },
+            {
+                // Catch ESC here too
+                "from_button_id": "button.menu_cancel",
+                "to_button_id": "$close_button_to_button_id",
+                "mapping_type": "global"
+            }
+        ],
+        "controls": [
+            {
+                "default@common.close_button_panel": {
+                    "$close_button_texture": "$default_texture"
+                }
+            },
+            {
+                "hover@common.close_button_panel": {
+                    "$close_button_texture": "$hover_texture"
+                }
+            },
+            {
+                "pressed@common.close_button_panel": {
+                    "$close_button_texture": "$pressed_texture"
+                }
+            }
+        ],
+        "bindings": [
+            {
+                "binding_name": "$visibility_binding_name",
+                "binding_name_override": "#visible"
+            }
+        ]
+    },
+    "x_close_button@common.close_button": {
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_select",
+                "to_button_id": "$close_button_to_button_id",
+                "mapping_type": "pressed"
+            },
+            {
+                "from_button_id": "button.menu_ok",
+                "to_button_id": "$close_button_to_button_id",
+                "mapping_type": "focused"
+            },
+            {
+                // Catch ESC here too
+                "from_button_id": "button.menu_cancel",
+                "to_button_id": "$close_button_to_button_id",
+                "mapping_type": "global"
+            }
+        ],
+        "bindings": [
+            {
+                "binding_name": "$visibility_binding_name",
+                "binding_name_override": "#visible"
+            }
+        ]
+    },
+    // Visibility binding overtakes ignore condition, so wrap in parent that can ignore, then child can bind visibility
+    "ignorable_x_close_button": {
+        "type": "panel",
+        "size": [
+            "100%c",
+            "100%c"
+        ],
+        "controls": [
+            {
+                "button@npc_interact.x_close_button": {}
+            }
+        ]
+    },
+    "close_button_holder": {
+        "type": "panel",
+        "size": [
+            "100%c",
+            "100%c"
+        ],
+        // Weird anchoring since this needs to be above the top right corner, outside the panel indent
+        "anchor_from": "top_right",
+        "anchor_to": "bottom_right",
+        "offset": [
+            8,
+            -3
+        ],
+        // Since there's a close button on every screen, the close button on a given screen handles the button mapping
+        // for back/esc. This means for any screen the first back press will first deselect a text box if one is selected,
+        // then the next press maps to one of these "close_button_to_button_id" values
+        "controls": [
+            {
+                "close_basic@npc_interact.x_close_button": {
+                    "$close_button_to_button_id": "button.exit_basic",
+                    "$visibility_binding_name": "#basic_visible"
+                }
+            },
+            {
+                "close_student_edit@npc_interact.ignorable_x_close_button": {
+                    // Only show this when editing the student view as a worldbuilder
+                    "ignored": "(not $is_worldbuilder)",
+                    "$close_button_to_button_id": "button.exit_student_edit",
+                    "$visibility_binding_name": "#student_view_visible"
+                }
+            },
+            {
+                "close_student@npc_interact.ignorable_x_close_button": {
+                    // Only show this when viewing the student view as a non-worldbuilder
+                    "ignored": "$is_worldbuilder",
+                    "$close_button_to_button_id": "button.exit_student",
+                    "$visibility_binding_name": "#student_view_visible"
+                }
+            },
+            {
+                "close_maximized_action_edit@npc_interact.close_button_base": {
+                    "$close_button_to_button_id": "button.exit_maximized",
+                    "$default_texture": "textures/ui/minimize",
+                    "$hover_texture": "textures/ui/minimizeHover",
+                    "$pressed_texture": "textures/ui/minimizePress",
+                    "$visibility_binding_name": "#maximized_edit_visible"
+                }
+            },
+            {
+                "close_advanced@npc_interact.close_button_base": {
+                    "$close_button_to_button_id": "button.exit_advanced",
+                    "$default_texture": "textures/ui/back_button_default",
+                    "$hover_texture": "textures/ui/back_button_hover",
+                    "$pressed_texture": "textures/ui/back_button_pressed",
+                    "$visibility_binding_name": "#advanced_visible"
+                }
+            }
+        ]
+    },
+    "main_content@common.empty_panel": {
+        "controls": [
+            {
+                "basic@npc_interact.basic_content": {}
+            },
+            {
+                "advanced@npc_interact.advanced_scrolling_panel": {}
+            },
+            {
+                "maximized_action_edit@npc_interact.maximized_action_edit": {}
+            },
+            {
+                "close@npc_interact.close_button_holder": {}
+            }
+        ]
+    },
+    "root_panel@common_dialogs.main_panel_no_buttons": {
+        "size": [
+            325,
+            200
+        ],
+        "layer": 1,
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "$title_panel": "common_dialogs.standard_title_label",
+        "$text_name": "#title_text",
+        "$title_text_binding_type": "global",
+        // Can't use default button because we need to change the icon to indicate if it's going to go back or close the window
+        "$show_close_button": false
+    },
+    "gamepad_helper_exit_text": {
+        "type": "label",
+        "text": "controller.buttonTip.exit",
+        "color": "$gamepad_description_text_color"
+    },
+    "close_text@common.gamepad_helper_b": {
+        "$gamepad_description": "npc_interact.gamepad_helper_exit_text"
+    },
+    "npc_screen_diag_contents": {
+        "type": "panel",
+        "controls": [
+            {
+                "student_root_panel@common.root_panel": {
+                    "size": [
+                        "90%",
+                        225
+                    ],
+                    "$dialog_background": "common.dialog_background_hollow_3",
+                    "controls": [
+                        {
+                            "common_panel@common.common_panel": {
+                                "$show_close_button": true
+                            }
+                        },
+                        {
+                            "scrolling_panel@common.scrolling_panel": {
+                                "size": [
+                                    "100%",
+                                    "100%"
+                                ],
+                                "offset": [
+                                    0,
+                                    0
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "$scrolling_content": "npc_interact.main_content_panel",
+                                "$show_background": false,
+                                "$scroll_size": [
+                                    "5px",
+                                    "100% - 4px"
+                                ],
+                                "$scroll_bar_left_padding_size": [
+                                    1,
+                                    0
+                                ]
+                            }
+                        },
+                        {
+                            "moon_image": {
+                                "type": "image",
+                                "texture": "textures/ui/moon",
+                                "layer": 1,
+                                "offset": [
+                                    "55%",
+                                    "10%"
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "size": [
+                                    "40%",
+                                    "80%"
+                                ],
+                                "bindings": [
+                                    {
+                                        "binding_name": "#title_text",
+                                        "binding_type": "global"
+                                    },
+                                    {
+                                        "binding_type": "view",
+                                        "source_property_name": "((#title_text = '§bЛуна') or (#title_text = '§bMoon'))",
+                                        "target_property_name": "#visible"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "earth_image": {
+                                "type": "image",
+                                "texture": "textures/ui/earth",
+                                "layer": 1,
+                                "offset": [
+                                    "55%",
+                                    "10%"
+                                ],
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "size": [
+                                    "40%",
+                                    "80%"
+                                ],
+                                "bindings": [
+                                    {
+                                        "binding_name": "#title_text",
+                                        "binding_type": "global"
+                                    },
+                                    {
+                                        "binding_type": "view",
+                                        "source_property_name": "((#title_text = '§9Земля') or (#title_text = '§9Earth'))",
+                                        "target_property_name": "#visible"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "npc_screen": {
+        "type": "screen",
+        "$screen_content": "npc_interact.npc_screen_diag_contents",
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_exit",
+                "to_button_id": "button.menu_continue",
+                "mapping_type": "global"
+            }
+        ]
+    }
+}

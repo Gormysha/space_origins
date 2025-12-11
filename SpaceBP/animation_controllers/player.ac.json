@@ -1,0 +1,52 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.rocket_launch": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "launch": "q.is_jumping"
+                        }
+                    ]
+                },
+                "launch": {
+                    "on_entry": [
+                        "/event entity @e[type=space:rocket,r=1] space:planet_selection_screen"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!query.is_jumping"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.lander_jet": {
+            "initial_state": "falling",
+            "states": {
+                "falling": {
+                    "on_entry": [
+                        "/effect @e[type=space:lander,r=3,c=1] slow_falling 0"
+                    ],
+                    "transitions": [
+                        {
+                            "jet": "query.is_jumping"
+                        }
+                    ]
+                },
+                "jet": {
+                    "on_entry": [
+                        "/effect @e[type=space:lander,r=3,c=1] slow_falling 9999 255 true"
+                    ],
+                    "transitions": [
+                        {
+                            "falling": "!query.is_jumping"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

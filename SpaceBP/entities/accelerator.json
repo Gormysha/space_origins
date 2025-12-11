@@ -1,0 +1,45 @@
+{
+    "format_version": "1.19.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "space:accelerator",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "space:speed": {
+                    "range": [0, 100],
+                    "default": 0,
+                    "type": "int",
+                    "client_sync": true
+                }
+            }//,
+            //"scripts": {
+            //    "animate": [
+            //        "update_speedometer"
+            //    ]
+            //}
+        },
+        
+        "components": {
+            "minecraft:health": {
+                "value": 25
+            },
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:interact": {
+                "interactions": [
+                    {
+                        "interact_text": "action.interact.accelerator.turn"
+                    }
+                ]
+            },
+            "minecraft:collision_box": {
+                "height": 0.5,
+                "width": 0.5
+            }
+        }
+    }
+}

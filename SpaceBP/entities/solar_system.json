@@ -1,0 +1,73 @@
+{
+    "format_version": "1.19.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "space:solar_system",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "space:x": {
+                    "type": "float",
+                    "range": [-100000, 100000],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "space:y": {
+                    "type": "float",
+                    "range": [-100000, 100000],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "space:r": {
+                    "type": "float",
+                    "range": [-360, 360],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "space:movement_velocity": {
+                    "type": "int",
+                    "range": [0, 1000],
+                    "default": 0
+                },
+                "space:rotation_velocity": {
+                    "type": "int",
+                    "range": [-360, 360],
+                    "default": 0
+                },
+                "space:acceleration": {
+                    "type": "bool",
+                    "default": false
+                },
+                "space:rotation": {
+                    "type": "int",
+                    "default": 0,
+                    "range": [
+                        -1, 1
+                    ]
+                }
+            }
+        },
+        "components": {
+            "minecraft:collision_box": {
+                "height": 0,
+                "width": 0
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:push_through": {
+                "value": 1
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": false
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,69 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Space BP",
+		"description": "Space description",
+		"uuid": "cb4a7205-ffd6-404d-aa54-8f11d96da80c",
+		"version": [
+			1,
+			0,
+			0
+		],
+		"min_engine_version": [
+			1,
+			19,
+			50
+		]
+	},
+	"modules": [
+		{
+			"type": "data",
+			"description": "_",
+			"uuid": "5510bc1b-b5b7-4671-a77d-7c6f053ac41e",
+			"version": [
+				1,
+				0,
+				0
+			]
+		},
+		{
+			"description": "",
+			"uuid": "f2242915-35d2-4873-8550-3ae2b84ed6a7",
+			"version": [
+				1,
+				0,
+				0
+			],
+			"type": "script",
+			"language": "javascript",
+			"entry": "scripts/main.js"
+		}
+	],
+	"capabilities": [ "script_eval" ],
+	"dependencies": [
+		{
+			"uuid": "518c339f-b74f-4c2c-8966-04eb23b6bf4a",
+			"version": [
+				1,
+				0,
+				0
+			]
+		},
+		{
+			"description": "@minecraft/server",
+			"uuid": "b26a4d4c-afdf-4690-88f8-931846312678",
+			"version": "2.0.0-alpha"
+		},
+		{
+			"description": "@minecraft/server-ui",
+			"uuid": "2bd50a27-ab5f-4f40-a596-3641627c635e",
+			"version": "2.0.0-alpha"
+		}
+	],
+	"metadata": {
+		"authors": [
+			"Gormysha"
+		],
+		"url": "https://www.youtube.com/c/Gormysha"
+	}
+}

@@ -1,0 +1,15 @@
+{
+    "format_version": "1.19.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "space:dummy",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "components": {
+            "minecraft:instant_despawn": {
+                "remove_child_entities": false
+            }
+        }
+    }
+}

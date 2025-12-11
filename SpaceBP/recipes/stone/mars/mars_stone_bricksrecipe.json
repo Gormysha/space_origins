@@ -1,0 +1,23 @@
+{
+    "format_version": "1.19.50",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:mars_stone_bricks_recipe"
+        },
+        "tags": [
+            "crafting_table",
+            "construction_bench"
+        ],
+        "pattern": [
+            "aa",
+            "aa"
+        ],
+        "key": {
+            "a": "space:polished_mars_stone"
+        },
+        "result": {
+            "item": "space:mars_stone_bricks",
+            "count": 4
+        }
+    }
+}

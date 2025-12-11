@@ -1,0 +1,42 @@
+
+{
+	"format_version": "1.13.0",
+	"minecraft:biome": {
+		"description": {
+			"identifier": "moon"
+		},
+
+		"components": {
+            "minecraft:ignore_automatic_features": {},
+            "minecraft:surface_parameters": {
+				"foundation_material": "space:moon_stone",
+				"mid_material": "space:moon_regolith",
+                "top_material": "space:moon_regolith",
+				"sea_floor_depth": 4,
+				"sea_material": "space:moon_regolith",
+				"sea_floor_material": "space:moon_stone"
+			},
+            "minecraft:overworld_height": {
+				"noise_type": "lowlands"
+			},
+			"minecraft:climate": {
+				"temperature": 1,
+				"snow_accumulation": [0, 0.5]
+			},
+            "minecraft:overworld_generation_rules": {
+                "generate_for_climates": [
+                    ["frozen", 9999999],
+                    ["cold", 9999999],
+                    ["medium", 9999999],
+                    ["lukewarm", 9999999],
+                    ["warm", 9999999]
+                ],
+                "hills_transformation": "moon",
+                "shore_transformation": "moon",
+                "river_transformation": "moon"
+            },
+			"overworld": {},
+            "moon": {}
+		}
+	}
+}

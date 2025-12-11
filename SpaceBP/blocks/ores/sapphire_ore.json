@@ -1,0 +1,19 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:sapphire_ore"
+        },
+        "components": {
+            "tag:stone": {},
+            "minecraft:map_color": "#a5b6cc",
+            "minecraft:destroy_time": 1.3,
+            "minecraft:creative_category": {
+				"category": "nature",
+				"group": "itemGroup.name.ore"
+			},
+            "minecraft:loot": "loot_tables/blocks/sapphire_ore.json"
+        }
+    }
+}

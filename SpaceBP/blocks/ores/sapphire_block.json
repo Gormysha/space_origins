@@ -1,0 +1,18 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:sapphire_block"
+        },
+        "components": {
+            "tag:metal": {},
+            "minecraft:map_color": "#5e8dcc",
+            "minecraft:destroy_time": 1.3,
+            "minecraft:creative_category": {
+				"category": "construction",
+				"group": "itemGroup.name.copper"
+			}
+        }
+    }
+}

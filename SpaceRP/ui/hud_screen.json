@@ -1,0 +1,75 @@
+{
+    "namespace": "hud",
+    "img": {
+        "$query": "$actionbar_text",
+        "type": "image",
+        "texture": "('textures/ui/' + $query)",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "layer": 10,
+        "visible": "('%.6s' * $query = 'image_')",
+        "controls": [
+            {
+                "black_screen@hud.black_screen": {}
+            }
+        ]
+    },
+    "black_screen": {
+        "type": "image",
+        "texture": "textures/ui/Black",
+        "size": [
+            "100%",
+            "100%"
+        ]
+    },
+    "image_panel": {
+        "$query": "$actionbar_text",
+        "type": "panel",
+        "controls": [
+            {
+                "hud_image": {
+                    "type": "image",
+                    "texture": "('textures/ui/' + $query)",
+                    "size": [
+                        "100%",
+                        "100%"
+                    ],
+                    "layer": 101,
+                    "visible": "('%.6s' * $query = 'image_')"
+                }
+            },
+            {
+                "black_screen@hud.black_screen": {
+                    "layer": 100,
+                    "visible": "('%.6s' * $query = 'image_')"
+                }
+            }
+        ]
+    },
+    "hud_actionbar_text": {
+        "$query": "$actionbar_text",
+        "visible": "((not ('%.6s' * $query = 'image_')) and (not ($query = 'clear_image')))"
+    },
+    "image_factory": {
+        "type": "panel",
+        "factory": {
+            "name": "hud_actionbar_text_factory",
+            "control_ids": {
+                "hud_actionbar_text": "img@hud.image_panel"
+            }
+        }
+    },
+    "root_panel": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_front",
+                "value": {
+                    "image_factory@hud.image_factory": {}
+                }
+            }
+        ]
+    }
+}

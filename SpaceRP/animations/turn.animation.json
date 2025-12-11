@@ -1,0 +1,23 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.turn.on": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 9999,
+			"bones": {
+				"button": {
+					"position": [0, "q.anim_time < 1 ? math.pow(q.anim_time -1, 2) - 1 : -1", 0]
+				}
+			}
+		},
+		"animation.turn.off": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 9999,
+			"bones": {
+				"button": {
+					"position": [0, "q.anim_time < 1 ? -1 * math.pow(q.anim_time -1, 2) : 0", 0]
+				}
+			}
+		}
+	}
+}

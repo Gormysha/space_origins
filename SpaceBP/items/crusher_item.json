@@ -1,0 +1,19 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:item": {
+        "description": {
+            "identifier": "space:crusher_item",
+            "category": "Items"
+        },
+        "components": {
+            "minecraft:icon": {
+                "texture": "crusher_item"
+            },
+            "minecraft:creative_category": {},
+            "minecraft:block_placer": {
+                "block": "space:crusher"
+            }
+        }
+    }
+}

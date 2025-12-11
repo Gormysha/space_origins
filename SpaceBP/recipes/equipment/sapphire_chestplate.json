@@ -1,0 +1,19 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:sapphire_chestplate_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "a a",
+            "aaa",
+            "aaa"
+        ],
+        "key": {
+            "a": "space:sapphire_ingot"
+        },
+        "result": "space:sapphire_chestplate"
+    }
+}

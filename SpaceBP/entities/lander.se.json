@@ -1,0 +1,43 @@
+{
+    "format_version": "1.18.30",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "space:lander",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:collision_box": {
+                "height": 2,
+                "width": 2
+            },
+            "minecraft:health": {
+                "value": 50
+            },
+            "minecraft:rideable": {
+				"seat_count": 1,
+				"family_types": [
+					"player"
+				],
+				"interact_text": "action.lander.interact.sit",
+				"seats": [
+					{
+						"position": [
+							0,
+							2.2,
+							0
+						]
+					}
+				]
+			},
+            "minecraft:horse.jump_strength": {
+                "value": 0
+            },
+            "minecraft:can_power_jump": {}
+        }
+    }
+}

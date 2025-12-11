@@ -1,0 +1,30 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "space:turn_right",
+			"materials": {
+				"default": "skeleton"
+			},
+			"textures": {
+				"off": "textures/entity/turn_right_off",
+                "on": "textures/entity/turn_right_on"
+			},
+			"geometry": {
+				"default": "geometry.turn"
+			},
+			"render_controllers": [
+				"controller.render.turn"
+			],
+            "animations": {
+                "align_controller": "controller.animation.generic.align",
+                "align": "animation.generic.align"
+            },
+            "scripts": {
+                "animate": [
+                    "align_controller"
+                ]
+            }
+        }
+    }
+}

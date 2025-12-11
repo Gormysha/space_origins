@@ -1,0 +1,760 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.19.50",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:moon_cobblestone_wall",
+            "menu_category": {
+                "category": "construction",
+                "group": "itemGroup.name.walls"
+            },
+            "register_to_creative_menu": true,
+            "states": {
+                "space:north_connection": [ false, true ],
+                "space:south_connection": [ false, true ],
+                "space:east_connection": [ false, true ],
+                "space:west_connection": [ false, true ],
+                "space:vertical_connection": [ false, true ]
+            }
+        },
+        "components": {
+            "tag:stone": {},
+            "tag:wall": {},
+            "minecraft:map_color": "#dfdfdf",
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "moon_cobblestone",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:queued_ticking": {
+                "interval_range": [ 0, 0 ],
+                "looping": true,
+                "on_tick": {
+                    "event": "space:update_connections",
+                    "target": "self"
+                }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "!q.block_state('space:east_connection') && !q.block_state('space:west_connection') && !q.block_state('space:south_connection') && !q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": false,
+                            "east": false,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && !q.block_state('space:west_connection') && !q.block_state('space:south_connection') && !q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": false,
+                            "east": true,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && q.block_state('space:west_connection') && !q.block_state('space:south_connection') && !q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": false,
+                            "east": false,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && !q.block_state('space:west_connection') && q.block_state('space:south_connection') && !q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": true,
+                            "east": false,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && !q.block_state('space:west_connection') && !q.block_state('space:south_connection') && q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": false,
+                            "east": false,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && q.block_state('space:west_connection') && !q.block_state('space:south_connection') && !q.block_state('space:north_connection') && !q.block_state('space:vertical_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": false,
+                            "north": false,
+                            "south": false,
+                            "east": true,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            16,
+                            13,
+                            6
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -3
+                        ],
+                        "size": [
+                            16,
+                            13,
+                            6
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && !q.block_state('space:west_connection') && q.block_state('space:south_connection') && q.block_state('space:north_connection')  && !q.block_state('space:vertical_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": false,
+                            "north": true,
+                            "south": true,
+                            "east": false,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            6,
+                            13,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -3,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            6,
+                            13,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && q.block_state('space:west_connection') && !q.block_state('space:south_connection') && !q.block_state('space:north_connection') && q.block_state('space:vertical_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": false,
+                            "east": true,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && !q.block_state('space:west_connection') && q.block_state('space:south_connection') && q.block_state('space:north_connection')  && q.block_state('space:vertical_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": true,
+                            "east": false,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && !q.block_state('space:west_connection') && q.block_state('space:south_connection') && !q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": true,
+                            "east": true,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && q.block_state('space:west_connection') && !q.block_state('space:south_connection') && q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": false,
+                            "east": false,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && !q.block_state('space:west_connection') && !q.block_state('space:south_connection') && q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": false,
+                            "east": true,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && q.block_state('space:west_connection') && q.block_state('space:south_connection') && !q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": true,
+                            "east": false,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && q.block_state('space:west_connection') && q.block_state('space:south_connection') && !q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": false,
+                            "south": true,
+                            "east": true,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && q.block_state('space:west_connection') && !q.block_state('space:south_connection') && q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": false,
+                            "east": true,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && !q.block_state('space:west_connection') && q.block_state('space:south_connection') && q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": true,
+                            "east": true,
+                            "west": false
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:east_connection') && q.block_state('space:west_connection') && q.block_state('space:south_connection') && q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": true,
+                            "east": false,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:east_connection') && q.block_state('space:west_connection') && q.block_state('space:south_connection') && q.block_state('space:north_connection')",
+                "components": {
+                    "minecraft:geometry": {
+                        "identifier": "geometry.wall",
+                        "bone_visibility": {
+                            "post": true,
+                            "north": true,
+                            "south": true,
+                            "east": true,
+                            "west": true
+                        }
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            }
+        ],
+        "events": {
+            "space:update_connections": {
+                "set_block_state": {
+                    "space:north_connection": "q.block_neighbor_has_any_tag(0,0,-1,'wall')",
+                    "space:south_connection": "q.block_neighbor_has_any_tag(0,0,1,'wall')",
+                    "space:west_connection": "q.block_neighbor_has_any_tag(-1,0,0,'wall')",
+                    "space:east_connection": "q.block_neighbor_has_any_tag(1,0,0,'wall')",
+                    "space:vertical_connection": "q.block_neighbor_has_any_tag(0,1,0,'wall') || q.block_neighbor_has_any_tag(0,-1,0,'wall')"
+                }
+            }
+        }
+    }
+}

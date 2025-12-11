@@ -1,0 +1,36 @@
+{
+    "namespace": "crafting_pocket",
+    "recipe_inventory_screen_content_pocket/root_panel": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_front",
+                "value": {
+                    "@custom_smithing_table_pocket.smithing_table_panel": {}
+                }
+            }
+        ]
+    },
+    "recipe_inventory_screen_content_pocket/root_panel/hotbar_and_panels": {
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_front",
+                "value": {
+                    "binding_name": "#crafting_label_text",
+                    "binding_name_override": "#workbench_type",
+                    "binding_type": "global"
+                }
+            },
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_property_name": "(#workbench_type = container.crafting)",
+                    "target_property_name": "#visible"
+                }
+            }
+        ]
+    }
+}

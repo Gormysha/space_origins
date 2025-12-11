@@ -1,0 +1,163 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:rocket_stage",
+			"states": {
+				"space:rotation": [2, 3, 4, 5],
+                "space:north_stage": [ false, true ],
+                "space:south_stage": [ false, true ],
+                "space:east_stage": [ false, true ],
+                "space:west_stage": [ false, true ]
+			}
+        },
+        "components": {
+            "tag:metal": {},
+            "tag:rocket_stage": {},
+            "minecraft:map_color": "#c4c1c1",
+            "minecraft:destroy_time": 1,
+            "minecraft:creative_category": {
+				"category": "items"
+			},
+            "minecraft:geometry": "geometry.rocket_stage",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "rocket",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:collision_box": {
+                "origin": [
+                    -3,
+                    2,
+                    -2
+                ],
+                "size": [
+                    6,
+                    14,
+                    10
+                ]
+            },
+            "minecraft:selection_box": {
+                "origin": [
+                    -3,
+                    2,
+                    -2
+                ],
+                "size": [
+                    6,
+                    14,
+                    10
+                ]
+            },
+            "minecraft:on_player_placing": {
+                "event": "space:set_properties"
+            },
+            "minecraft:ticking": {
+                "looping": true,
+                "range": [ 0, 0 ],
+                "on_tick": {
+                    "event": "space:rocket_construction"
+                }
+            }
+        },
+		"events": {
+			"space:set_properties": {
+                "set_block_state": {
+                    "space:rotation": "(query.cardinal_facing_2d)",
+                    "space:west_stage": "q.block_neighbor_has_any_tag(1,0,0,'rocket_nozzle') && q.block_neighbor_has_any_tag(1,1,0,'rocket_body') && q.block_neighbor_has_any_tag(1,2,0,'rocket_fairing') && q.block_neighbor_has_any_tag(2,0,0,'rocket_stage') && q.block_neighbor_has_any_tag(1,0,1,'rocket_stage') && q.block_neighbor_has_any_tag(1,0,-1,'rocket_stage') && q.block_neighbor_has_any_tag(1,-1,0,'launchpad_center')",
+                    "space:east_stage": "q.block_neighbor_has_any_tag(-1,0,0,'rocket_nozzle') && q.block_neighbor_has_any_tag(-1,1,0,'rocket_body') && q.block_neighbor_has_any_tag(-1,2,0,'rocket_fairing') && q.block_neighbor_has_any_tag(-2,0,0,'rocket_stage') && q.block_neighbor_has_any_tag(-1,0,1,'rocket_stage') && q.block_neighbor_has_any_tag(-1,0,-1,'rocket_stage') && q.block_neighbor_has_any_tag(-1,-1,0,'launchpad_center')",
+                    "space:north_stage": "q.block_neighbor_has_any_tag(0,0,1,'rocket_nozzle') && q.block_neighbor_has_any_tag(0,1,1,'rocket_body') && q.block_neighbor_has_any_tag(0,2,1,'rocket_fairing') && q.block_neighbor_has_any_tag(0,0,2,'rocket_stage') && q.block_neighbor_has_any_tag(-1,0,1,'rocket_stage') && q.block_neighbor_has_any_tag(1,0,1,'rocket_stage') && q.block_neighbor_has_any_tag(0,-1,1,'launchpad_center')",
+                    "space:south_stage": "q.block_neighbor_has_any_tag(0,0,-1,'rocket_nozzle') && q.block_neighbor_has_any_tag(0,1,-1,'rocket_body') && q.block_neighbor_has_any_tag(0,2,-1,'rocket_fairing') && q.block_neighbor_has_any_tag(0,0,-2,'rocket_stage') && q.block_neighbor_has_any_tag(-1,0,-1,'rocket_stage') && q.block_neighbor_has_any_tag(1,0,-1,'rocket_stage') && q.block_neighbor_has_any_tag(0,-1,-1,'launchpad_center')"
+                }
+			},
+            "space:rocket_construction": {
+                "sequence": [
+                    {
+                        "condition": "q.block_state('space:east_stage')",
+                        "run_command": {
+                            "command": [
+                                "fill ~-1 ~ ~ ~-1 ~2 ~ air",
+                                "setblock ~-2 ~ ~ air",
+                                "setblock ~-1 ~ ~1 air",
+                                "setblock ~-1 ~ ~-1 air",
+                                "setblock ~ ~ ~ air",
+                                "summon space:rocket ~-1 ~ ~"
+                            ]
+                        }
+
+                    },
+                    {
+                        "condition": "q.block_state('space:west_stage')",
+                        "run_command": {
+                            "command": [
+                                "fill ~1 ~ ~ ~1 ~2 ~ air",
+                                "setblock ~2 ~ ~ air",
+                                "setblock ~1 ~ ~1 air",
+                                "setblock ~1 ~ ~-1 air",
+                                "setblock ~ ~ ~ air",
+                                "summon space:rocket ~1 ~ ~"
+                            ]
+                        }
+                    },
+                    {
+                        "condition": "q.block_state('space:south_stage')",
+                        "run_command": {
+                            "command": [
+                                "fill ~ ~ ~-1 ~ ~2 ~-1 air",
+                                "setblock ~ ~ ~-2 air",
+                                "setblock ~1 ~ ~-1 air",
+                                "setblock ~-1 ~ ~-1 air",
+                                "setblock ~ ~ ~ air",
+                                "summon space:rocket ~ ~ ~-1"
+                            ]
+                        }
+                    },
+                    {
+                        "condition": "q.block_state('space:north_stage')",
+                        "run_command": {
+                            "command": [
+                                "fill ~ ~ ~1 ~ ~2 ~1 air",
+                                "setblock ~ ~ ~2 air",
+                                "setblock ~1 ~ ~1 air",
+                                "setblock ~-1 ~ ~1 air",
+                                "setblock ~ ~ ~ air",
+                                "summon space:rocket ~ ~ ~1"
+                            ]
+                        }
+                    }
+                ]
+            }
+		},
+		"permutations": [
+			{
+				"condition": "query.block_state('space:rotation') == 2",
+				"components": {
+					"minecraft:rotation": [0, 180, 0]
+				}
+			},
+			{
+				"condition": "query.block_state('space:rotation') == 3",
+				"components": {
+					"minecraft:rotation": [0, 0, 0]
+				}
+			},
+			{
+				"condition": "query.block_state('space:rotation') == 4",
+				"components": {
+					"minecraft:rotation": [0, 270, 0]
+				}
+			},
+			{
+				"condition": "query.block_state('space:rotation') == 5",
+				"components": {
+					"minecraft:rotation": [0, 90, 0]
+				}
+			}
+		]
+    }
+}

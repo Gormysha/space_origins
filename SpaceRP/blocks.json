@@ -1,0 +1,188 @@
+{
+    "space:moon_regolith": {
+        "textures": "moon_regolith",
+        "sound": "stone"
+    },
+    "space:moon_stone": {
+        "textures": "moon_stone",
+        "sound": "stone"
+    },
+    "space:moon_cobblestone": {
+        "textures": "moon_cobblestone",
+        "sound": "stone"
+    },
+    "space:moon_iron_ore": {
+        "textures": "moon_iron_ore",
+        "sound": "stone"
+    },
+    "space:sapphire_ore": {
+        "textures": "sapphire_ore",
+        "sound": "stone"
+    },
+    "space:raw_sapphire_block": {
+        "textures": "raw_sapphire_block",
+        "sound": "stone"
+    },
+    "space:sapphire_block": {
+        "textures": "sapphire_block",
+        "sound": "copper"
+    },
+    "space:cut_sapphire": {
+        "textures": "cut_sapphire",
+        "sound": "copper"
+    },
+    "space:cut_sapphire_stairs": {
+        "sound": "copper"
+    },
+    "space:cut_sapphire_slab": {
+        "sound": "copper"
+    },
+    "space:aluminum_block": {
+        "textures": "aluminum_block",
+        "sound": "metal"
+    },
+    "space:aluminum_ore": {
+        "textures": "aluminum_ore",
+        "sound": "stone"
+    },
+    "space:deepslate_aluminum_ore": {
+        "textures": "deepslate_aluminum_ore",
+        "sound": "deepslate"
+    },
+    "space:raw_aluminum_block": {
+        "textures": "raw_aluminum_block",
+        "sound": "stone"
+    },
+    "space:moon_stone_bricks": {
+        "textures": "moon_stone_bricks",
+        "sound": "stone"
+    },
+    "space:polished_moon_stone": {
+        "textures": "polished_moon_stone",
+        "sound": "stone"
+    },
+    "space:chiseled_moon_stone": {
+        "textures": "chiseled_moon_stone",
+        "sound": "stone"
+    },
+    "space:polished_moon_stone_wall": {
+        "sound": "stone"
+    },
+    "space:polished_moon_stone_slab": {
+        "sound": "stone"
+    },
+    "space:polished_moon_stone_stairs": {
+        "sound": "stone"
+    },
+    "space:moon_stone_bricks_stairs": {
+        "sound": "stone"
+    },
+    "space:moon_stone_bricks_slab": {
+        "sound": "stone"
+    },
+    "space:moon_stone_bricks_wall": {
+        "sound": "stone"
+    },
+    "space:moon_cobblestone_wall": {
+        "sound": "stone"
+    },
+    "space:moon_cobblestone_stairs": {
+        "sound": "stone"
+    },
+    "space:moon_cobblestone_slab": {
+        "sound": "stone"
+    },
+    "space:steel_block": {
+        "textures": "steel_block",
+        "sound": "stone"
+    },
+    "space:duralumin_block": {
+        "textures": "duralumin_block",
+        "sound": "stone"
+    },
+    "space:custom_smithing_table": {
+        "textures": {
+            "up": "smithing_table_top",
+            "down": "smithing_table_bottom",
+            "north": "smithing_table_front",
+            "east": "smithing_table_side",
+            "south": "smithing_table_side",
+            "west": "smithing_table_side"
+        }
+    },
+    "space:graphite_ore": {
+        "textures": "graphite_ore",
+        "sound": "stone"
+    },
+    "space:void_barrier": {
+        "sound": "stone",
+        "textures": "void_barrier"
+    },
+    "space:mars_cobblestone": {
+        "sound": "stone",
+        "textures": "mars_cobblestone"
+    },
+    "space:mars_stone": {
+        "sound": "stone",
+        "textures": "mars_stone"
+    },
+    "space:mars_regolith": {
+        "sound": "stone",
+        "textures": "mars_regolith"
+    },
+    "space:chiseled_mars_stone": {
+        "sound": "stone",
+        "textures": "chiseled_mars_stone"
+    },
+    "space:mars_cobblestone_wall": {
+        "sound": "stone"
+    },
+    "space:mars_cobblestone_stairs": {
+        "sound": "stone"
+    },
+    "space:mars_cobblestone_slab": {
+        "sound": "stone"
+    },
+    "space:polished_mars_stone": {
+        "sound": "stone",
+        "textures": "polished_mars_stone"
+    },
+    "space:polished_mars_stone_wall": {
+        "sound": "stone"
+    },
+    "space:polished_mars_stone_stairs": {
+        "sound": "stone"
+    },
+    "space:polished_mars_stone_slab": {
+        "sound": "stone"
+    },
+    "space:mars_stone_bricks": {
+        "sound": "stone",
+        "textures": "mars_stone_bricks"
+    },
+    "space:mars_stone_bricks_wall": {
+        "sound": "stone"
+    },
+    "space:mars_stone_bricks_stairs": {
+        "sound": "stone"
+    },
+    "space:mars_stone_bricks_slab": {
+        "sound": "stone"
+    },
+    "space:venus_stone": {
+        "sound": "stone",
+        "textures": "venus_stone"
+    },
+    "space:mercury_regolith": {
+        "sound": "stone",
+        "textures": "mercury_regolith"
+    },
+    "space:mars_iron_ore": {
+        "sound": "stone",
+        "textures": "mars_iron_ore"
+    },
+    "space:mars_redstone_ore": {
+        "sound": "stone",
+        "textures": "mars_redstone_ore"
+    }
+}

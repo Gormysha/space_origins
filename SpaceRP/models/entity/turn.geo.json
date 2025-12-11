@@ -1,0 +1,71 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.turn",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 1.5,
+				"visible_bounds_offset": [0, 0.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0],
+					"rotation": [0, 180, 0],
+					"cubes": [
+						{
+							"origin": [-8, 1, -8],
+							"size": [16, 2, 16],
+							"pivot": [0, 0, 0],
+							"rotation": [10, 0, 0],
+							"uv": {
+								"north": {"uv": [16, 0], "uv_size": [16, 2]},
+								"east": {"uv": [0, 0], "uv_size": [16, 2]},
+								"south": {"uv": [16, 0], "uv_size": [16, 2]},
+								"west": {"uv": [0, 0], "uv_size": [16, 2]},
+								"up": {"uv": [0, 0], "uv_size": [16, 16]},
+								"down": {"uv": [16, 0], "uv_size": [16, 16]}
+							}
+						},
+						{
+							"origin": [-6, 0, -3],
+							"size": [12, 2.4, 10],
+							"uv": {
+								"north": {"uv": [18, 3], "uv_size": [12, 2]},
+								"east": {"uv": [19, 11], "uv_size": [10, 2]},
+								"south": {"uv": [18, 1], "uv_size": [12, 2]},
+								"west": {"uv": [19, 13], "uv_size": [10, 2]},
+								"up": {"uv": [18, 13], "uv_size": [12, -10]},
+								"down": {"uv": [18, 13], "uv_size": [12, -10]}
+							}
+						}
+					]
+				},
+				{
+					"name": "button",
+					"parent": "root",
+					"pivot": [0, 3, 0],
+					"cubes": [
+						{
+							"origin": [-5, 2, -5],
+							"size": [10, 2, 10],
+							"pivot": [0, 0, 0],
+							"rotation": [10, 0, 0],
+							"uv": {
+								"north": {"uv": [16, 0], "uv_size": [16, 1]},
+								"east": {"uv": [16, 15], "uv_size": [16, 1]},
+								"south": {"uv": [0, 0], "uv_size": [16, 1]},
+								"west": {"uv": [16, 0], "uv_size": [16, 1]},
+								"up": {"uv": [0, 32], "uv_size": [16, -16]},
+								"down": {"uv": [16, 16], "uv_size": [16, -16]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:item": {
+        "description": {
+            "identifier": "space:netherrack_fuel",
+            "category": "Items"
+        },
+        "components": {
+            "minecraft:icon": {
+                "texture": "netherrack_fuel"
+            },
+            "minecraft:creative_category": {},
+            "minecraft:netherrack_fuel": {
+                "duration": 50
+            },
+            "minecraft:max_stack_size": 1
+        }
+    }
+}

@@ -1,0 +1,17 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "space:steel_ingot_recipe"
+        },
+        "tags": ["crafting_table", "construction_bench"],
+        "ingredients": [
+            "space:steel_block"
+        ],
+        "result": {
+            "item": "space:steel_ingot",
+            "count": 9
+        }
+    }
+}

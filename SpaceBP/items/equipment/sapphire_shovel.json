@@ -1,0 +1,75 @@
+//All code is written by Gormysha.
+{
+	"format_version": "1.16.100",
+	"minecraft:item": {
+		"description": {
+			"identifier": "space:sapphire_shovel",
+			"category": "equipment"
+		},
+		"components": {
+			"minecraft:max_stack_size": 1,
+			"minecraft:hand_equipped": true,
+			"minecraft:durability": {
+				"max_durability": 128
+			},
+			"minecraft:mining_speed": 1,
+			"minecraft:damage": 4,
+			"minecraft:enchantable": {
+				"value": 14,
+				"slot": "shovel"
+			},
+			"minecraft:use_on": {
+				"blocks": [
+					"minecraft:grass",
+					"minecraft:snow",
+					"minecraft:snow_layer"
+				]
+			},
+			"minecraft:digger": {
+				"use_efficiency": true,
+				"destroy_speeds": [
+					{
+						"block": {
+							"tags": "query.any_tag('dirt', 'sand', 'gravel', 'grass', 'snow')"
+						},
+						"speed": 6,
+						"on_dig": {
+							"event": "space:durability_update"
+						}
+					}
+				],
+				"on_dig": {
+					"event": "space:durability_update"
+				}
+			},
+			"minecraft:icon": {
+				"texture": "sapphire_shovel"
+			},
+			"minecraft:creative_category": {
+				"parent": "itemGroup.name.shovel"
+			},
+			"tag:minecraft:is_shovel": {
+			},
+			"minecraft:repairable": {
+				"repair_items": [
+					{
+						"repair_amount": "context.other->query.remaining_durability + 0.05 * context.other->query.max_durability",
+						"items": [
+							"space:sapphire_shovel",
+							"space:sapphire_ingot"
+						]
+					}
+				]
+			}
+		},
+		"events": {
+			"space:durability_update": {
+				"damage": {
+					"type": "durability",
+					"amount": 1,
+					"target": "self"
+				}
+			}
+		}
+	}
+}

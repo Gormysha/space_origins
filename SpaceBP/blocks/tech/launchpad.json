@@ -1,0 +1,122 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.19.40",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:launchpad",
+            "menu_category": {
+                "category": "items"
+            },
+            "register_to_creative_menu": true,
+            "states": {
+                "space:construction": [false, true],
+                "space:center": [false, true]
+            }
+        },
+        "components": {
+            "tag:launchpad": {},
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.2
+            },
+            "minecraft:geometry": "geometry.launchpad",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "launchpad",
+                    "ambient_occlusion": true,
+                    "face_dimming": true,
+                    "render_method": "alpha_test"
+                },
+                "side": {
+                    "texture": "launchpad_side",
+                    "ambient_occlusion": true,
+                    "face_dimming": true,
+                    "render_method": "alpha_test"
+                }
+            },
+            // "minecraft:part_visibility": {
+            //     "conditions": {
+            //         "center": "q.block_state('space:center')",
+            //         "side": "!q.block_state('space:center')"
+            //     }
+            // },
+            "minecraft:queued_ticking": {
+                "looping": true,
+                "interval_range": [
+                    0,
+                    0
+                ],
+                "on_tick": {
+                    "event": "space:update"
+                }
+            }
+        },
+        "events": {
+            "space:update": {
+                "set_block_state": {
+                    "space:center": "q.block_neighbor_has_any_tag(-1,0,0,'launchpad') && q.block_neighbor_has_any_tag(1,0,0,'launchpad') && q.block_neighbor_has_any_tag(0,0,-1,'launchpad') && q.block_neighbor_has_any_tag(0,0,1,'launchpad') && q.block_neighbor_has_any_tag(-1,0,-1,'launchpad') && q.block_neighbor_has_any_tag(1,0,-1,'launchpad') && q.block_neighbor_has_any_tag(-1,0,1,'launchpad') && q.block_neighbor_has_any_tag(1,0,1,'launchpad')"
+                }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('space:center')",
+                "components": {
+                    "tag:launchpad_center": {},
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            6,
+                            16
+                        ]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            6,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('space:center')",
+                "components": {
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            4,
+                            16
+                        ]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            4,
+                            16
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

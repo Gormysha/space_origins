@@ -1,0 +1,12 @@
+//All code is written by Gormysha. 
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_furnace": {
+        "description": {
+            "identifier": "space:mars_stone_recipe"
+        },
+        "tags": [ "furnace" ],
+        "input": "space:mars_cobblestone",
+        "output": "space:mars_stone"
+    }   
+}

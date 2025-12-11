@@ -1,0 +1,6 @@
+diagnostic.disable.minecraft.tag.missing=true
+diagnostic.disable.molang.context.item.unknown=true
+diagnostic.disable.molang.query.unknown=true
+diagnostic.disable.resourcepack.particle.missing=true
+diagnostic.disable.molang.temp.missing=true
+diagnostic.disable.molang.context.missing=true

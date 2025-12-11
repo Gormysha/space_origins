@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:crusher_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "aaa",
+            " a ",
+            " b "
+        ],
+        "key": {
+            "a": "space:aluminum_ingot",
+            "b": "space:steel_ingot"
+        },
+        "result": "space:crusher_item"
+    }
+}

@@ -1,0 +1,189 @@
+{
+    "format_version": "1.18.30",
+    "minecraft:npc_dialogue": {
+        "scenes": [
+            {
+                "scene_tag": "earth",
+                "npc_name": {
+                    "rawtext": [
+                        {
+                            "translate": "planet_selection.earth.name"
+                        }
+                    ]
+                },
+                "text": {
+                    "rawtext": [
+                        {
+                            "translate": "planet_selection.earth.description"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.earth.satellites"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.earth.square"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.earth.lifeforms"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.earth.minerals"
+                        }
+                    ]
+                },
+                "buttons": [
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.prev"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/dialogue open @s @initiator moon"
+                        ]
+                    },
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.next"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/dialogue open @s @initiator moon"
+                        ]
+                    },
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.spacestation"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/say spacestation launch"
+                        ]
+                    },
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.launch"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/say launch"
+                        ]
+                    }
+                ]
+            },
+            {
+                "scene_tag": "moon",
+                "npc_name": {
+                    "rawtext": [
+                        {
+                            "translate": "planet_selection.moon.name"
+                        }
+                    ]
+                },
+                "text": {
+                    "rawtext": [
+                        {
+                            "translate": "planet_selection.moon.description"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.moon.satellites"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.moon.square"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.moon.lifeforms"
+                        },
+                        {
+                            "text": "\n"
+                        },
+                        {
+                            "translate": "planet_selection.moon.minerals"
+                        }
+                    ]
+                },
+                "buttons": [
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.prev"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/dialogue open @s @initiator earth"
+                        ]
+                    },
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.next"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/dialogue open @s @initiator earth"
+                        ]
+                    },
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.spacestation"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/say How did we get here?"
+                        ]
+                    },
+                    {
+                        "name": {
+                            "rawtext": [
+                                {
+                                    "translate": "planet_selection.launch"
+                                }
+                            ]
+                        },
+                        "commands": [
+                            "/event entity @e[type=space:rocket,r=1] space:moon_launch_request"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

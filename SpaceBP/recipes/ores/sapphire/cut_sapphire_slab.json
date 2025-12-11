@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:cut_sapphire_slab_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "aaa"
+        ],
+        "key": {
+            "a": "space:cut_sapphire"
+        },
+        "result": {
+            "item": "space:cut_sapphire_slab",
+            "count": 6
+        }
+    }
+}

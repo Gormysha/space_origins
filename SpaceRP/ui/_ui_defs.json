@@ -1,0 +1,11 @@
+{
+    "ui_defs": [
+        "ui/custom_smithing_table.json",
+        "ui/custom_smithing_table_pocket.json",
+        "ui/inventory_screen.json",
+        "ui/inventory_screen_pocket.json",
+        "ui/npc_interact_screen.json",
+        "ui/hud_screen.json",
+        "ui/server_form.json"
+    ]
+}

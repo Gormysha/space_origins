@@ -1,0 +1,79 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:rocket_fairing",
+            "states": {
+                "space:body": [ false, true ],
+                "space:nozzle": [ false, true ],
+                "space:stages": [ false, true ],
+                "space:launchpad": [ false, true ]
+            }
+        },
+        "components": {
+            "tag:metal": {},
+            "tag:rocket_fairing": {},
+            "minecraft:map_color": "#c4c1c1",
+            "minecraft:destroy_time": 1,
+            "minecraft:creative_category": {
+				"category": "items"
+			},
+            "minecraft:geometry": "geometry.rocket_fairing",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "rocket",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:collision_box": {
+                "origin": [
+                    -8,
+                    0,
+                    -8
+                ],
+                "size": [
+                    16,
+                    8,
+                    16
+                ]
+            },
+            "minecraft:on_player_placing": {
+                "event": "space:set_properties"
+            },
+            "minecraft:ticking": {
+                "looping": true,
+                "range": [ 0, 0 ],
+                "on_tick": {
+                    "condition": "q.block_state('space:body') && q.block_state('space:nozzle') && q.block_state('space:stages') && q.block_state('space:launchpad')",
+                    "event": "space:rocket_construction"
+                }
+            }
+        },
+        "events": {
+            "space:set_properties": {
+                "set_block_state": {
+                    "space:launchpad": "q.block_neighbor_has_any_tag(0,-3,0,'launchpad_center')",
+                    "space:body": "q.block_neighbor_has_any_tag(0,-1,0,'rocket_body')",
+                    "space:nozzle": "q.block_neighbor_has_any_tag(0,-2,0,'rocket_nozzle')",
+                    "space:stages": "q.block_neighbor_has_any_tag(1,-2,0,'rocket_stage') && q.block_neighbor_has_any_tag(-1,-2,0,'rocket_stage') && q.block_neighbor_has_any_tag(0,-2,1,'rocket_stage') && q.block_neighbor_has_any_tag(0,-2,-1,'rocket_stage')"
+                }
+            },
+            "space:rocket_construction": {
+                "run_command": {
+                    "command": [
+                        "fill ~ ~ ~ ~ ~-2 ~ air",
+                        "setblock ~1 ~-2 ~ air",
+                        "setblock ~-1 ~-2 ~ air",
+                        "setblock ~ ~-2 ~1 air",
+                        "setblock ~ ~-2 ~-1 air",
+                        "summon space:rocket ~ ~-2 ~"
+                    ]
+                }
+            }
+        }
+    }
+}

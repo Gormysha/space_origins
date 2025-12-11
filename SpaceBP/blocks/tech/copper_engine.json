@@ -1,0 +1,96 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.16.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:copper_engine",
+			"states": {
+				"space:rotation": [2, 3, 4, 5]
+			}
+        },
+        "components": {
+            "tag:metal": {},
+            "minecraft:map_color": "#c4c1c1",
+            "minecraft:destroy_time": 1,
+            "minecraft:creative_category": {
+				"category": "items"
+			},
+            "minecraft:geometry": "geometry.engine",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "copper_engine",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:on_player_placing": {
+                "event": "space:setup"
+            },
+			"minecraft:on_player_destroyed": {
+				"event": "space:decrement_speed",
+				"target": "other"
+			},
+            "minecraft:ticking": {
+                "looping": true,
+                "range": [ 0.3, 0.3 ],
+                "on_tick": {
+                    "event": "space:particle"
+                }
+            }
+        },
+		"events": {
+			"space:particle": {
+				"run_command": {
+					"command": [
+						"execute unless score @e[type=space:accelerator,r=64,c=1] speed matches 0 if score @e[type=space:accelerator,r=64,c=1] rotation matches 0 run particle space:engine ~ ~ ~",
+						"execute unless score @e[type=space:accelerator,r=64,c=1] speed matches 0 if score @e[type=space:accelerator,r=64,c=1] rotation matches 1 run particle space:engine_left ~ ~ ~",
+						"execute unless score @e[type=space:accelerator,r=64,c=1] speed matches 0 if score @e[type=space:accelerator,r=64,c=1] rotation matches -1 run particle space:engine_right ~ ~ ~"
+					]
+				}
+			},
+			"space:setup": {
+                "set_block_state": {
+                    "space:rotation": "(query.cardinal_facing_2d)"
+                },
+				"run_command": {
+					"command": "scoreboard players add @s max_speed 1",
+					"target": "other"
+				}
+			},
+			"space:decrement_speed": {
+				"run_command": {
+					"command": "scoreboard players remove @s max_speed 1",
+					"target": "other"
+				}
+			}
+		},
+		"permutations": [
+			{
+				"condition": "query.block_state('space:rotation') == 2",
+				"components": {
+					"minecraft:rotation": [0, 180, 0]
+				}
+			},
+			{
+				"condition": "query.block_state('space:rotation') == 3",
+				"components": {
+					"minecraft:rotation": [0, 0, 0]
+				}
+			},
+			{
+				"condition": "query.block_state('space:rotation') == 4",
+				"components": {
+					"minecraft:rotation": [0, 270, 0]
+				}
+			},
+			{
+				"condition": "query.block_state('space:rotation') == 5",
+				"components": {
+					"minecraft:rotation": [0, 90, 0]
+				}
+			}
+		]
+    }
+}

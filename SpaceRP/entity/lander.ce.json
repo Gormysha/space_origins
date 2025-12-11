@@ -1,0 +1,21 @@
+//All code is written by Gormysha.
+{
+	"format_version": "1.8.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "space:lander",
+			"materials": {
+				"default": "skeleton"
+			},
+			"textures": {
+				"default": "textures/entity/lander"
+			},
+			"geometry": {
+				"default": "geometry.lander"
+			},
+			"render_controllers": [
+				"controller.render.skeleton"
+			]
+		}
+	}
+}

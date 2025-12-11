@@ -1,0 +1,21 @@
+//All code is written by Gormysha.
+{
+	"format_version": "1.8.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "space:rocket",
+			"materials": {
+				"default": "skeleton"
+			},
+			"textures": {
+				"default": "textures/entity/rocket"
+			},
+			"geometry": {
+				"default": "geometry.rocket"
+			},
+			"render_controllers": [
+				"controller.render.skeleton"
+			]
+		}
+	}
+}

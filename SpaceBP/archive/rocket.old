@@ -1,0 +1,864 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.30",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "space:rocket",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "space:fuel_level":{
+                    "values":{
+                        "min": 0,
+                        "max": 6
+                    }
+                },
+                "space:fuel_type": {
+                    "values": [
+                        "fuel",
+                        "hyperfuel"
+                    ]
+                },
+                "space:rocket_particles": {
+                    "values": [
+                        false,
+                        true
+                    ]
+                }
+            },
+			"aliases": {
+				"space:rocket_charged": {
+					"space:fuel_level": 1
+				}
+			},
+            "animations":{
+                "rocket_particles": "controller.animation.rocket_particles",
+                "rocket_launch_checking": "controller.animation.rocket_launch_checking",
+                "rocket_charger": "controller.animation.rocket_charger"
+            },
+            "scripts":{
+                "animate":[
+                    "rocket_particles",
+                    "rocket_launch_checking",
+                    "rocket_charger"
+                ]
+            }
+        },
+        "component_groups": {
+            "space:ready_to_launch": {
+                "minecraft:is_charged": {}
+            },
+            "space:launch_countdown": {
+                "minecraft:timer": {
+                    "time": 10,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch"
+                    }
+                }
+            },
+            "space:launch_stage1": {
+                "minecraft:timer": {
+                    "time": 5,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage1_completed"
+                    }
+                }
+            },
+            "space:launch_stage2": {
+                "minecraft:timer": {
+                    "time": 5,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage2_completed"
+                    }
+                }
+            },
+            "space:launch_stage3": {
+                "minecraft:timer": {
+                    "time": 5,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage3_completed"
+                    }
+                }
+            },
+            "space:launch_stage4": {
+                "minecraft:timer": {
+                    "time": 1,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage4_completed"
+                    }
+                }
+            },
+            "space:launch_stage5": {
+                "minecraft:timer": {
+                    "time": 1,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage5_completed"
+                    }
+                }
+            },
+            "space:launch_stage6": {
+                "minecraft:timer": {
+                    "time": 1,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage6_completed"
+                    }
+                }
+            },
+            "space:launch_stage7": {
+                "minecraft:timer": {
+                    "time": 1,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage7_completed"
+                    }
+                }
+            },
+            "space:launch_stage8": {
+                "minecraft:timer": {
+                    "time": 1,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage8_completed"
+                    }
+                }
+            },
+            "space:launch_stage9": {
+                "minecraft:timer": {
+                    "time": 5,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage9_completed"
+                    }
+                }
+            },
+            "space:launch_stage10": {
+                "minecraft:timer": {
+                    "time": 5,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage10_completed"
+                    }
+                }
+            },
+            "space:launch_stage11": {
+                "minecraft:timer": {
+                    "time": 5,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_stage11_completed"
+                    }
+                }
+            },
+            "space:launch_final_stage": {
+                "minecraft:timer": {
+                    "time": 5,
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "space:launch_final_stage_completed"
+                    }
+                }
+            }
+        },
+        "components": {
+            "minecraft:physics": {
+                "has_collision": true,
+                "has_gravity": true
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:health": {
+                "value": 50,
+                "max": 50
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/entities/rocket.json"
+            },
+            "minecraft:rideable": {
+                "crouching_skip_interact": true,
+                "family_types": [ "player" ],
+                "interact_text": "interact.rocket_seat",
+                "seat_count": 1,
+                "seats": [
+                    {
+                        "position": [0, 0.5, 0]
+                    }
+                ]
+            },
+            "minecraft:scale": {
+                "value": 1.35
+            },
+            "minecraft:collision_box": {
+                "width": 1,
+                "height": 2.5
+            },
+            "minecraft:movement": {
+                "max": 0
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "fall",
+                        "deals_damage": false
+                    }
+                ]
+            }
+        },
+        "events": {
+            "space:prepare_to_launch": {
+                "add": {
+                    "component_groups": [
+                        "space:ready_to_launch"
+                    ]
+                }
+            },
+            "space:launch_cancellation": {
+                "remove": {
+                    "component_groups": [
+                        "space:ready_to_launch"
+                    ]
+                }
+            },
+            "space:launch_start": {
+                "add": {
+                    "component_groups": [
+                        "space:launch_countdown"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "tellraw @p { \"rawtext\": [ { \"translate\": \"rocket_launch.langcode.1\" } ] }",
+                        "tellraw @p { \"rawtext\": [ { \"translate\": \"rocket_launch.langcode.2\" } ] }"
+                    ]
+                }
+            },
+            "space:launch": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_countdown",
+                        "space:launch_preparation"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "execute @p[r=1,tag=is_jumping] ~ ~ ~ event entity @e[type=space:rocket,r=1] space:launch_stage1"
+                    ]
+                }
+            },
+            "space:launch_stage1": {
+                "run_command": {
+                    "command": [
+                        "camerashake add @p 0.2 5.00 positional",
+                        "title @p actionbar §c20"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage1"
+                    ]
+                }
+            },
+            "space:launch_stage1_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage1"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "particle space:rocket_launch_small_smoke ~ ~ ~",
+                        "camerashake add @p 0.4 5.00 positional",
+                        "title @p actionbar §c15"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage2"
+                    ]
+                }
+            },
+            "space:launch_stage2_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage2"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "particle space:rocket_launch_big_smoke ~ ~ ~",
+                        "camerashake add @p 0.6 5.00 positional",
+                        "title @p actionbar §c10"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage3"
+                    ]
+                }
+            },
+            "space:launch_stage3_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage3"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "camerashake add @p 0.8 5.00 positional",
+                        "title @p actionbar §c5"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage4"
+                    ]
+                }
+            },
+            "space:launch_stage4_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage4"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "title @p actionbar §c4"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage5"
+                    ]
+                }
+            },
+            "space:launch_stage5_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage5"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "title @p actionbar §c3"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage6"
+                    ]
+                }
+            },
+            "space:launch_stage6_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage6"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "title @p actionbar §c2"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage7"
+                    ]
+                }
+            },
+            "space:launch_stage7_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage7"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "title @p actionbar §c1"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage8"
+                    ]
+                }
+            },
+            "space:launch_stage8_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage8"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "title @p actionbar §cGO",
+                        "effect @s levitation 5 1 true",
+                        "camerashake add @p 1 5.00 positional"
+                    ],
+                    "target": "self"
+                },
+                "set_property":{
+                    "space:rocket_particles": "(1.0)"
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage9"
+                    ]
+                }
+            },
+            "space:launch_stage9_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage9"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "effect @s levitation 5 3 true",
+                        "camerashake add @p 1.2 5.00 positional"
+                    ],
+                    "target": "self"
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage10"
+                    ]
+                }
+            },
+            "space:launch_stage10_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage10"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "effect @s levitation 5 5 true",
+                        "camerashake add @p 1.4 5.00 positional"
+                    ],
+                    "target": "self"
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_stage11"
+                    ]
+                }
+            },
+            "space:launch_stage11_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_stage11"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "effect @s levitation 5 10 true",
+                        "camerashake add @p 1.6 5.00 positional"
+                    ],
+                    "target": "self"
+                },
+                "add": {
+                    "component_groups": [
+                        "space:launch_final_stage"
+                    ]
+                }
+            },
+            "space:launch_final_stage_completed": {
+                "remove": {
+                    "component_groups": [
+                        "space:launch_final_stage"
+                    ]
+                },
+                "run_command": {
+                    "command": [
+                        "say Launch completed"
+                    ],
+                    "target": "self"
+                },
+                "set_property":{
+                    "space:rocket_particles": "(0.0)"
+                }
+            },
+            "space:charge": {
+                "set_property":{
+                    "space:fuel_level": "q.property('space:fuel_level') + 1"
+                }
+            },
+            "space:define_fuel": {
+                "set_property":{
+                    "space:fuel_type": "'fuel'"
+                }
+            },
+            "space:charger_fuel_l0": {
+                "run_command": {
+                    "command": "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_l0 0 replace space:rocket_charger"
+                }                
+            },
+            "space:charger_fuel_l1": {
+                "run_command": {
+                    "command": "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l1 0 replace space:rocket_charger_l0"
+                }                
+            },
+            "space:charger_fuel_l2": {
+                "run_command": {
+                    "command": [
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l2 0 replace space:rocket_charger_l0",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l2 0 replace space:rocket_charger_fuel_l1"
+                    ]
+                }                
+            },
+            "space:charger_fuel_l3": {
+                "run_command": {
+                    "command": [
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_l0",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_fuel_l1",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_fuel_l2"
+                    ]
+                }                
+            },
+            "space:charger_fuel_l4": {
+                "run_command": {
+                    "command": [
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_l0",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l1",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l2",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l3"
+                    ]
+                }                
+            },
+            "space:charger_fuel_l5": {
+                "run_command": {
+                    "command": [
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_l0",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l1",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l2",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l3",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l4"
+                    ]
+                }                
+            },
+            "space:charger_fuel_l6": {
+                "run_command": {
+                    "command": [
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_l0",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l1",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l2",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l3",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l4",
+                        "fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l5"
+                    ]
+                }                
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.property('space:fuel_level') == 0",
+                "components": {
+                    "minecraft:timer": {
+                        "time": 0,
+                        "looping": true,
+                        "time_down_event": {
+                            "event": "space:charger_fuel_l0"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.property('space:fuel_level') == 1 && q.property('space:fuel_type') == 'fuel'",
+                "components": {
+                    "minecraft:timer": {
+                        "time": 0,
+                        "looping": true,
+                        "time_down_event": {
+                            "event": "space:charger_fuel_l1"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.property('space:fuel_level') == 2 && q.property('space:fuel_type') == 'fuel'",
+                "components": {
+                    "minecraft:timer": {
+                        "time": 0,
+                        "looping": true,
+                        "time_down_event": {
+                            "event": "space:charger_fuel_l2"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.property('space:fuel_level') == 3 && q.property('space:fuel_type') == 'fuel'",
+                "components": {
+                    "minecraft:timer": {
+                        "time": 0,
+                        "looping": true,
+                        "time_down_event": {
+                            "event": "space:charger_fuel_l3"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.property('space:fuel_level') == 4 && q.property('space:fuel_type') == 'fuel'",
+                "components": {
+                    "minecraft:timer": {
+                        "time": 0,
+                        "looping": true,
+                        "time_down_event": {
+                            "event": "space:charger_fuel_l4"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.property('space:fuel_level') == 5 && q.property('space:fuel_type') == 'fuel'",
+                "components": {
+                    "minecraft:timer": {
+                        "time": 0,
+                        "looping": true,
+                        "time_down_event": {
+                            "event": "space:charger_fuel_l5"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.property('space:fuel_level') == 6 && q.property('space:fuel_type') == 'fuel'",
+                "components": {
+                    "minecraft:timer": {
+                        "time": 0,
+                        "looping": true,
+                        "time_down_event": {
+                            "event": "space:charger_fuel_l6"
+                        }
+                    },
+                    "minecraft:horse.jump_strength": {
+                        "value": 0
+                    },
+                    "minecraft:can_power_jump": {}
+                }
+            }
+        ]
+    }
+}
+,
+        "controller.animation.rocket_charger": {
+            "initial_state": "empty_1",
+            "states": {
+                "empty_1": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_l0 0 replace space:rocket_charger"
+                    ],
+                    "transitions": [
+                        {
+                            "empty_2": "(1.0)"
+                        },
+                        {
+                            "fuel1_1": "q.property('space:fuel_level') > 0 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "empty_2": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_l0 0 replace space:rocket_charger"
+                    ],
+                    "transitions": [
+                        {
+                            "empty_1": "(1.0)"
+                        },
+                        {
+                            "fuel1_1": "q.property('space:fuel_level') > 0 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel1_1": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l1 0 replace space:rocket_charger_l0"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel1_2": "(1.0)"
+                        },
+                        {
+                            "fuel2_1": "q.property('space:fuel_level') > 1 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel1_2": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l1 0 replace space:rocket_charger_l0"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel1_1": "(1.0)"
+                        },
+                        {
+                            "fuel2_1": "q.property('space:fuel_level') > 1 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel2_1": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l2 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l2 0 replace space:rocket_charger_fuel_l1"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel2_2": "(1.0)"
+                        },
+                        {
+                            "fuel3_1": "q.property('space:fuel_level') > 2 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel2_2": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l2 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l2 0 replace space:rocket_charger_fuel_l1"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel2_1": "(1.0)"
+                        },
+                        {
+                            "fuel3_1": "q.property('space:fuel_level') > 2 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel3_1": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_fuel_l2"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel3_2": "(1.0)"
+                        },
+                        {
+                            "fuel4_1": "q.property('space:fuel_level') > 3 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel3_2": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l3 0 replace space:rocket_charger_fuel_l2"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel3_1": "(1.0)"
+                        },
+                        {
+                            "fuel4_1": "q.property('space:fuel_level') > 3 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel4_1": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l2",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l3"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel4_2": "(1.0)"
+                        },
+                        {
+                            "fuel5_1": "q.property('space:fuel_level') > 4 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel4_2": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l2",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l4 0 replace space:rocket_charger_fuel_l3"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel4_1": "(1.0)"
+                        },
+                        {
+                            "fuel5_1": "q.property('space:fuel_level') > 4 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel5_1": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l2",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l3",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l4"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel5_2": "(1.0)"
+                        },
+                        {
+                            "fuel6_1": "q.property('space:fuel_level') > 5 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel5_2": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l2",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l3",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l5 0 replace space:rocket_charger_fuel_l4"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel5_1": "(1.0)"
+                        },
+                        {
+                            "fuel6_1": "q.property('space:fuel_level') > 5 && q.property('space:fuel_type') == 'fuel'"
+                        }
+                    ]
+                },
+                "fuel6_1": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l2",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l3",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l4",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l5"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel6_2": "(1.0)"
+                        }
+                    ]
+                },
+                "fuel6_2": {
+                    "on_entry": [
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_l0",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l1",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l2",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l3",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l4",
+                        "/fill ~-4 ~-4 ~-4 ~4 ~4 ~4 space:rocket_charger_fuel_l6 0 replace space:rocket_charger_fuel_l5"
+                    ],
+                    "transitions": [
+                        {
+                            "fuel6_1": "(1.0)"
+                        }
+                    ]
+                }
+            }
+        }

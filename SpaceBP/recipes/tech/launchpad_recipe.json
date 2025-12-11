@@ -1,0 +1,19 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.19.40",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:launchpad_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "aaa",
+            "bbb"
+        ],
+        "key": {
+            "a": "space:aluminum_ingot",
+            "b": "space:steel_ingot"
+        },
+        "result": "space:launchpad"
+    }
+}

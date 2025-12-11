@@ -1,0 +1,130 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.19.50",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:custom_cauldron",
+            "register_to_creative_menu": false,
+            "states": {
+                "space:level": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                ],
+                "space:type": [
+                    "crushed_netherrack",
+                    "netherrack_fuel"
+                ],
+                "space:processing": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:geometry": "geometry.cauldron",
+            // "minecraft:part_visibility": {
+            //     "conditions": {
+            //         "level1": "q.block_state('space:level') == 1",
+            //         "level2": "q.block_state('space:level') == 2",
+            //         "level3": "q.block_state('space:level') == 3",
+            //         "level4": "q.block_state('space:level') == 4",
+            //         "level5": "q.block_state('space:level') == 5",
+            //         "level6": "q.block_state('space:level') == 6",
+            //         "level7": "q.block_state('space:level') == 7",
+            //         "level8": "q.block_state('space:level') == 8",
+            //         "level9": "q.block_state('space:level') == 9",
+            //         "level10": "q.block_state('space:level') == 10",
+            //         "level11": "q.block_state('space:level') == 11",
+            //         "level12": "q.block_state('space:level') == 12"
+            //     }
+            // },
+            "minecraft:loot": "loot_tables/blocks/custom_cauldron.json",
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2
+            }
+        },
+        "events": {
+            "space:fill": {
+                "set_block_state": {
+                    "space:level": "q.block_state('space:level') + 1"
+                },
+                "decrement_stack": {}
+            },
+            "space:netherrack_fuel": {
+                "set_block_state": {
+                    "space:type": "'netherrack_fuel'",
+                    "space:processing": false
+                }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('space:type') == 'crushed_netherrack'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "custom_cauldron",
+                            "ambient_occlusion": true,
+                            "face_dimming": true,
+                            "render_method": "blend"
+                        },
+                        "fluid": {
+                            "texture": "crushed_netherrack",
+                            "ambient_occlusion": true,
+                            "face_dimming": true,
+                            "render_method": "blend"
+                        }
+                    },
+                    "minecraft:on_interact": {
+                        "condition": "q.block_state('space:level') < 12 && q.is_item_name_any('slot.weapon.mainhand', 'space:crushed_netherrack')",
+                        "event": "space:fill"
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:type') == 'netherrack_fuel'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "custom_cauldron",
+                            "ambient_occlusion": true,
+                            "face_dimming": true,
+                            "render_method": "blend"
+                        },
+                        "fluid": {
+                            "texture": "netherrack_fuel",
+                            "ambient_occlusion": true,
+                            "face_dimming": true,
+                            "render_method": "blend"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('space:type') == 'crushed_netherrack' && q.block_state('space:processing')",
+                "components": {
+                    "minecraft:queued_ticking": {
+                        "looping": true,
+                        "interval_range": [
+                            1000,
+                            1000
+                        ],
+                        "on_tick": {
+                            "event": "space:netherrack_fuel"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

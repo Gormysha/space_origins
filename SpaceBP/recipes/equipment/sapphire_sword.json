@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:sapphire_sword_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "a",
+            "a",
+            "b"
+        ],
+        "key": {
+            "a": "space:sapphire_ingot",
+            "b": "minecraft:stick"
+        },
+        "result": "space:sapphire_sword"
+    }
+}

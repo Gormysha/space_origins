@@ -1,0 +1,89 @@
+{
+    "format_version": "1.19.50",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:polished_mars_stone_stairs",
+            "menu_category": {
+                "category": "construction",
+                "group": "itemGroup.name.stairs"
+            },
+            "register_to_creative_menu": true,
+            "states": {
+                "space:rotation": [
+                    2,
+                    3,
+                    4,
+                    5
+                ]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('space:rotation') == 2",
+                "components": {
+                    "minecraft:rotation": [
+                        0,
+                        180,
+                        0
+                    ]
+                }
+            },
+            {
+                "condition": "query.block_state('space:rotation') == 3",
+                "components": {
+                    "minecraft:rotation": [
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "condition": "query.block_state('space:rotation') == 4",
+                "components": {
+                    "minecraft:rotation": [
+                        0,
+                        270,
+                        0
+                    ]
+                }
+            },
+            {
+                "condition": "query.block_state('space:rotation') == 5",
+                "components": {
+                    "minecraft:rotation": [
+                        0,
+                        90,
+                        0
+                    ]
+                }
+            }
+        ],
+        "components": {
+            "tag:stone": {},
+            "minecraft:map_color": "#634037",
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "polished_mars_stone",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "minecraft:geometry": "geometry.stairs",
+            "minecraft:on_player_placing": {
+                "event": "space:stairs_set"
+            }
+        },
+        "events": {
+            "space:stairs_set": {
+                "set_block_state": {
+                    "space:rotation": "(query.cardinal_facing_2d)"
+                }
+            }
+        }
+    }
+}

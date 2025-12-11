@@ -1,0 +1,20 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:rocket_stage_recipe"
+        },
+        "tags": [ "crafting_table" ],
+        "pattern": [
+            "a a",
+            "baa",
+            "b  "
+        ],
+        "key": {
+            "a": "space:duralumin_ingot",
+            "b": "space:duralumin_tube"
+        },
+        "result": "space:rocket_stage"
+    }
+}

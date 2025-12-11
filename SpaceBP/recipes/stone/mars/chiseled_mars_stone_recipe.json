@@ -1,0 +1,22 @@
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "space:chiseled_mars_stone_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "a",
+            "a"
+        ],
+        "key": {
+            "a": "space:mars_cobblestone_slab"
+        },
+        "result": {
+            "item": "space:chiseled_mars_stone",
+            "count": 1
+        }
+    }
+}

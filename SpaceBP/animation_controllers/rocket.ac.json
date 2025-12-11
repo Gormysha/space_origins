@@ -1,0 +1,78 @@
+{
+    "format_version": "1.18.30",
+    "animation_controllers": {
+        "controller.animation.rocket_particles": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "/tag @p remove is_jumping"
+                    ],
+                    "transitions": [
+                        {
+                            "emmiter": "query.property('space:rocket_particles')"
+                        }
+                    ]
+                },
+                "particle": {
+                    "on_entry": [
+                        "/particle space:rocket_fire ~ ~ ~",
+                        "/particle space:rocket_smoke ~ ~ ~",
+                        "/particle space:rocket_stage_smoke ~1.3 ~ ~",
+                        "/particle space:rocket_stage_smoke ~-1.3 ~ ~",
+                        "/particle space:rocket_stage_smoke ~ ~ ~1.3",
+                        "/particle space:rocket_stage_smoke ~ ~ ~-1.3"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!query.property('space:rocket_particles')"
+                        },
+                        {
+                            "emmiter": "(1.0)"
+                        }
+                    ]
+                },
+                "emmiter": {
+                    "on_entry": [
+                        "/particle space:rocket_fire ~ ~ ~",
+                        "/particle space:space:rocket_smoke ~ ~ ~",
+                        "/particle space:rocket_stage_smoke ~1.3 ~ ~",
+                        "/particle space:rocket_stage_smoke ~-1.3 ~ ~",
+                        "/particle space:rocket_stage_smoke ~ ~ ~1.3",
+                        "/particle space:rocket_stage_smoke ~ ~ ~-1.3"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!query.property('space:rocket_particles')"
+                        },
+                        {
+                            "particle": "(1.0)"
+                        }
+                    ]
+                }
+            }
+        },
+		"controller.animation.launch_checking": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "launch": "(q.property('space:fuel') == 6) && q.has_rider && q.property('space:launch_requested')"
+                        }
+                    ]
+                },
+                "launch": {
+                    "on_entry": [
+                        "/event entity @e[type=space:rocket,r=2] space:launch_start"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.property('space:launch_requested')"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

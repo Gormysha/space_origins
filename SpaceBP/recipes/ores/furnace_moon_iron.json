@@ -1,0 +1,15 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.18.10",
+    "minecraft:recipe_furnace": {
+        "description": {
+            "identifier": "space:furnace_moon_iron"
+        },
+        "tags": [
+            "furnace",
+            "blast_furnace"
+        ],
+        "input": "space:moon_iron_ore",
+        "output": "minecraft:iron_ingot"
+    }
+}

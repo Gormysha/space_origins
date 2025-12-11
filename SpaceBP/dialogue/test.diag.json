@@ -1,0 +1,44 @@
+{
+    "format_version": "1.18.30",
+    "minecraft:npc_dialogue": {
+        "scenes": [
+            {
+                "scene_tag": "test",
+                "npc_name": "top",
+                "text": "Привет чувак. Нужно мне тебе сказать, что это тест вместительности панели, который проверяет, насколько хорошо панель будет вмещать значительные объемы текста в ней.\nКто пришёл к ивриту в гости? \n1. Арбитанс",
+                "buttons": [
+                    {
+                        "name": "test1",
+                        "commands": [
+                            "/say test1"
+                        ]
+                    },
+                    {
+                        "name": "test2",
+                        "commands": [
+                            "/say test1"
+                        ]
+                    },
+                    {
+                        "name": "test3",
+                        "commands": [
+                            "/say test1"
+                        ]
+                    },
+                    {
+                        "name": "test4",
+                        "commands": [
+                            "/say test1"
+                        ]
+                    },
+                    {
+                        "name": "test5",
+                        "commands": [
+                            "/say test1"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,22 @@
+//All code is written by Gormysha.
+{
+    "format_version": "1.19.50",
+    "minecraft:block": {
+        "description": {
+            "identifier": "space:moon_stone",
+            "menu_category": {
+                "category": "nature",
+                "group": "itemGroup.name.stone"
+            },
+            "register_to_creative_menu": true
+        },
+        "components": {
+            "tag:stone": {},
+            "minecraft:map_color": "#dfdfdf",
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1
+            },
+            "minecraft:loot": "loot_tables/blocks/moon_stone.json"
+        }
+    }
+}
